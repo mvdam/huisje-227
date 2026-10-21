@@ -13,9 +13,14 @@
 - All normal text (< 18px) meets a minimum contrast ratio of 4.5:1 against its background
 - All large text (18px+ or 14px+ bold) meets a minimum contrast ratio of 3:1 against its background
 - Non-text UI elements (icons, form field borders, button outlines) have at least 3:1 contrast against adjacent colors
-- Text overlaid on images uses a semi-transparent overlay or text-shadow to ensure readability
+- Text overlaid on images uses a sufficiently dark overlay to ensure readability even over the lightest areas
+- In “Alle voorzieningen”, the section title and body text are opaque white over the photo; category headings stand out with bold dark-green text on light-green backgrounds, maintaining at least 4.5:1 contrast. Tab boundaries and keyboard focus remain clearly visible
 - All informational images have descriptive `alt` text in Dutch; decorative images use `alt=""`
 - Color is never the sole means of conveying information (e.g., errors also have text/icon indicators)
+
+- Footer headings use bold light-green text against the dark footer background and meet at least 4.5:1 contrast; contact links also remain readable.
+
+- The “Prijs per week” title uses dark-green text on a light-green background with at least 4.5:1 contrast; this title shall not be white.
 
 ## Related Requirements
 

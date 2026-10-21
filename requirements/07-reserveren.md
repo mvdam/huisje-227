@@ -18,9 +18,9 @@
 | FR-092 | All form labels shall be in Dutch | [Reserveren.tsx](../src/pages/Reserveren.tsx) |
 | FR-093 | The date fields shall use accessible native or React date controls, prevent departure before arrival and use ISO dates internally for reliable availability checks | Modern replacement for [Home.tsx](../src/pages/Home.tsx) |
 | FR-094 | The adults and children selects shall have actual `value` attributes (not empty strings) | [Reserveren.tsx](../src/pages/Reserveren.tsx) |
-| FR-095 | The form shall submit to a real backend endpoint or email service. Until a backend is introduced, the UI shall clearly identify the form as a non-sending prototype and shall not claim that a request was sent | [Reserveren.tsx](../src/pages/Reserveren.tsx) |
-| FR-096 | The submit button shall be labeled in Dutch ("Reserveer nu") | [Reserveren.tsx](../src/pages/Reserveren.tsx) |
-| FR-097 | The page shall display the real property contact information alongside the form | [Reserveren.tsx](../src/pages/Reserveren.tsx) |
+| FR-095 | The validated booking form shall open a prefilled WhatsApp request to Martin at `0651190382` (`31651190382` in the link), including dates, guest details and calculated price, without a backend. The visitor sends it in WhatsApp; the website shall never claim delivery or confirmed booking | [WhatsApp form submission](17-whatsapp-form-submission.md) |
+| FR-096 | The form button shall read “Aanvragen via WhatsApp” | [WhatsApp form submission](17-whatsapp-form-submission.md) |
+| FR-097 | The page shall display the real property contact information alongside the form, including locatienr. 227 and `vakantieopdebongerd@proton.me` and its matching `mailto:` link from shared `SITE_EMAIL` configuration | [Reserveren.tsx](../src/pages/Reserveren.tsx) |
 | FR-098 | The page shall display an availability overview for the selected configured year, showing remaining booked and available periods from the central JSON source; expired periods and years without remaining periods shall be hidden | [Central reservation data](15-central-reservation-data.md) |
 | FR-099 | When the user selects a date range, the system shall use the central JSON source to indicate availability, conflicts, or unavailable season data | [Central reservation data](15-central-reservation-data.md) |
 
@@ -36,8 +36,8 @@ The reservation page shall state that arrival is on Saturday after 12:00 and dep
 
 ## Current Implementation
 
-The reservation page uses Dutch labels, real property contact details, central JSON availability and seasonal pricing. The form remains a non-sending prototype, as described below.
+The reservation page uses Dutch labels, real property contact details, central JSON availability and seasonal pricing. The validated form prepares a WhatsApp request; sending and booking confirmation take place in WhatsApp.
 
-## Deferred Requirements
+## WhatsApp Submission
 
-- **FR-095 backend submission** — deferred by product decision on 2 September 2026. The reservation UI, validation and availability check remain in scope; production delivery and a genuine sent confirmation do not.
+The earlier backend requirement, deferred on 2 September 2026, is superseded by [WhatsApp form submission](17-whatsapp-form-submission.md) and [US-105](user-stories/US-105-whatsapp-booking.md). Implemented and tested. The form opens WhatsApp without claiming delivery or confirming a booking.

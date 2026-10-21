@@ -19,10 +19,14 @@
 - All menu labels are in Dutch
 - Each link navigates to the correct page
 
+- Iedere paginawissel begint direct bovenaan zonder scrollanimatie, ook bij terug/vooruit navigeren of opnieuw openen van dezelfde route.
+
 ## Related Requirements
 
 - [FR-001](../01-navigation.md) — Navigation menu link targets
 - [FR-006](../01-navigation.md) — Consistent navigation across all pages
+
+- [FR-008](../01-navigation.md) — Instant scroll reset on navigation
 
 ## Status
 

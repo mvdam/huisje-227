@@ -58,7 +58,7 @@ This document captures all remaining Colorlib "Sogo Hotel" template defaults tha
 |----|------------|--------|
 | FR-TC-050 | All form labels shall be in Dutch: Naam, Telefoon, E-mail, Bericht | [Contact.tsx](../src/pages/Contact.tsx) |
 | FR-TC-051 | Submit button shall read "Verstuur bericht" instead of "Send Message" | [Contact.tsx](../src/pages/Contact.tsx) |
-| FR-TC-052 | Contact info shall show real address (Bongerdlaan 3, 1747 CA Tuitjenhorn), real phone, and real email | [Contact.tsx](../src/pages/Contact.tsx) |
+| FR-TC-052 | Contact info shall show real address (Bongerdlaan 3, 1747 CA Tuitjenhorn), real phone, and email `vakantieopdebongerd@proton.me` | [Contact.tsx](../src/pages/Contact.tsx) |
 
 ### Reserveren (`/reserveren`)
 
@@ -87,7 +87,7 @@ This document captures all remaining Colorlib "Sogo Hotel" template defaults tha
 | Nav labels | English (Rooms, About, Events, etc.) | Dutch (Het huisje, Aankomst & Vertrek, etc.) |
 | Address | 98 West 21th Street, New York | Bongerdlaan 3, 1747 CA Tuitjenhorn |
 | Phone | (+1) 435 3533 / (+1) 234 4567 8910 | Real Dutch phone number |
-| Email | info@domain.com / info@yourdomain.com | Real email address |
+| Email | info@domain.com / info@yourdomain.com | `vakantieopdebongerd@proton.me` |
 | Reviews | Lorem ipsum by "John Doe" / "Jean Smith" | Real guest reviews |
 | Room types | Single $90, Family $120, Presidential $250 | Actual property details |
 | Events | Travel blog posts from Feb 2018 | Park activities |

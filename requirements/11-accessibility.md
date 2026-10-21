@@ -16,7 +16,7 @@ The website shall be accessible to all visitors, including those with visual imp
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | FR-A-001 | All text shall meet WCAG 2.1 AA contrast ratio requirements: minimum 4.5:1 for normal text and 3:1 for large text (18px+ or 14px+ bold)              | All pages |
 | FR-A-002 | All non-text UI elements (icons, borders, form field outlines) that convey meaning shall have a minimum contrast ratio of 3:1 against the background | All pages |
-| FR-A-003 | Text overlaid on images shall use a semi-transparent overlay or text-shadow to guarantee the minimum contrast ratio is met                           | All pages |
+| FR-A-003 | Text overlaid on images shall use a sufficiently dark overlay to meet minimum contrast even over the lightest image areas. In the homepage amenities section, the title and body text shall be opaque white; category headings shall use bold dark-green text on an opaque light-green background with at least 4.5:1 contrast. Tab boundaries and focus indicators shall remain visible                           | All pages |
 | FR-A-004 | Images that convey information shall have descriptive alt text in Dutch; decorative images shall use `alt=""`                                        | All pages |
 | FR-A-005 | The site shall not rely on color alone to convey information (e.g., error states, active navigation, form validation)                                | All pages |
 
@@ -38,4 +38,5 @@ The website shall be accessible to all visitors, including those with visual imp
 | FR-A-021 | All touch targets (buttons, links, form controls) shall have a minimum size of 44×44px on mobile devices            | All pages |
 | FR-A-022 | Content shall reflow into a single column on narrow viewports (<576px) without loss of information or functionality | All pages |
 | FR-A-023 | Images and media shall scale proportionally and not overflow their containers at any viewport width                 | All pages |
+| FR-A-025 | On phones, availability forms shall use a full-width aligned grid with paired date fields (stacked below 381px), three guest-count fields and a full-width action. Contact and reservation controls/actions shall fill their container with 50px minimum touch height, 16px text and no horizontal overflow | Home, house, contact and reservation pages |
 | FR-A-024 | Text shall remain readable without zooming on mobile devices; base font size shall be at least 16px                 | All pages |

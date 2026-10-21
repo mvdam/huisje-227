@@ -9,6 +9,7 @@ const navItems = [
   { to: "/aankomst-vertrek", label: "Aankomst & Vertrek" },
   { to: "/tarieven", label: "Tarieven & Voorwaarden" },
   { to: "/het-park", label: "Het Park" },
+  { to: "/fotos", label: "Foto’s" },
   { to: "/reserveren", label: "Reserveren" },
   { to: "/contact", label: "Contact" },
 ];

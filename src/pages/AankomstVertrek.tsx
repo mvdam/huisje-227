@@ -148,7 +148,7 @@ export default function AankomstVertrek() {
       {/* CTA */}
       <section
         className="aankomst-cta"
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg") }}
       >
         <div className="aankomst-cta-overlay" />
         <div className="aankomst-cta-inner">

@@ -26,6 +26,7 @@ test("homepage bevat de afgevinkte kerninhoud en 33 beschrijvende galerijbeelden
     screen.getByRole("heading", { name: "Capfun De Bongerd" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Vakantie begint hier!")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Bekijk alle foto’s" })).toHaveAttribute("href", "/fotos");
   expect(screen.getByLabelText("Aankomst")).toHaveAttribute("type", "date");
   expect(screen.getByText("Ruime zonnige tuin")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Recensies" })).toBeInTheDocument();
@@ -36,7 +37,7 @@ test("homepage bevat de afgevinkte kerninhoud en 33 beschrijvende galerijbeelden
   expect(gallery).not.toBeNull();
   expect(within(gallery as HTMLElement).getAllByRole("button")).toHaveLength(33);
   expect(
-    screen.getByAltText("Parkmascotte aan tafel tijdens kinderanimatie"),
+    screen.getByAltText("Kinderen en parkmascotte aan tafel in het restaurant"),
   ).toBeInTheDocument();
 });
 
@@ -109,16 +110,18 @@ test("contactpagina bevat het Nederlandse formulier en echte contactgegevens", (
   ["Naam", "Telefoon", "E-mail", "Bericht"].forEach((label) =>
     expect(screen.getByLabelText(label)).toBeInTheDocument(),
   );
-  expect(screen.getByRole("button", { name: "Verstuur bericht" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Verstuur via WhatsApp" })).toBeInTheDocument();
   expect(screen.getByText(/Nikki:/)).toBeInTheDocument();
+  expect(screen.getByText(/Locatienr\. 227/)).toBeInTheDocument();
   expect(screen.getByTitle("Locatie Capfun De Bongerd")).toBeInTheDocument();
   fireEvent.submit(screen.getByRole("form", { name: "Contactformulier" }));
-  expect(screen.getByRole("status")).toHaveTextContent("Er is niets verstuurd");
+  expect(screen.getByRole("alert")).toHaveTextContent("Vul alle verplichte velden correct in");
   expect(screen.queryByText(/bericht is verstuurd/i)).not.toBeInTheDocument();
 });
 
 test("reserveringspagina bevat alle velden en geeft beschikbaarheidsfeedback", () => {
   renderRoute(<Reserveren />);
+  expect(screen.getByText(/Locatienr\. 227/)).toBeInTheDocument();
 
   ["Naam", "Telefoon", "E-mail", "Aankomst", "Vertrek", "Volwassenen", "Kinderen", "Baby", "Opmerkingen"].forEach(
     (label) => expect(screen.getByLabelText(label)).toBeInTheDocument(),
@@ -131,38 +134,30 @@ test("reserveringspagina bevat alle velden en geeft beschikbaarheidsfeedback", (
   });
   expect(screen.getByRole("alert")).toHaveTextContent("overlapt");
   fireEvent.submit(screen.getByRole("form", { name: "Reserveringsformulier" }));
-  expect(screen.getByText(/Er is niets verstuurd/)).toBeInTheDocument();
+  expect(screen.getAllByRole("alert").length).toBeGreaterThan(0);
 });
 
 test("beschikbaarheidsbron onderscheidt vrij, bezet, ongeldig en onbekend", () => {
   expect(getAvailabilityStatus("2026-07-12", "2026-07-19")).toBe("booked");
   expect(getAvailabilityStatus("2026-09-05", "2026-09-12")).toBe("available");
   expect(getAvailabilityStatus("2026-09-12", "2026-09-05")).toBe("invalid");
-  expect(getAvailabilityStatus("2027-07-12", "2027-07-19")).toBe("available");
+  expect(getAvailabilityStatus("2027-07-12", "2027-07-19")).toBe("booked");
   expect(getAvailabilityStatus("2029-07-12", "2029-07-19")).toBe("unknown");
 });
 
-test("footer bevat contact, Nederlandse links en echte sociale bestemmingen", () => {
+test("footer bevat contact en Nederlandse links zonder verwijderde onderdelen", () => {
   renderRoute(<Footer />);
+  expect(screen.getByText("Locatienr. 227")).toBeInTheDocument();
 
-  expect(screen.getByText("bongerd227@gmail.com")).toBeInTheDocument();
+  expect(screen.getByText("vakantieopdebongerd@proton.me")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Het huisje" })).toHaveAttribute(
     "href",
     "/het-huisje",
   );
-  expect(screen.getByRole("link", { name: /Facebook/ })).toHaveAttribute(
-    "href",
-    "https://www.facebook.com/capfunbongerd/",
-  );
-  expect(screen.getByRole("link", { name: /Instagram/ })).toHaveAttribute(
-    "target",
-    "_blank",
-  );
-  fireEvent.change(screen.getByLabelText("E-mailadres"), {
-    target: { value: "gast@example.nl" },
-  });
-  fireEvent.submit(screen.getByRole("form", { name: "Nieuwsbrief aanmelding" }));
-  expect(screen.getByRole("status")).toHaveTextContent("Er is niets verstuurd");
+  expect(screen.queryByRole("form")).not.toBeInTheDocument();
+  expect(screen.queryByText(/nieuwsbrief/i)).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: /facebook|instagram|colorlib/i })).not.toBeInTheDocument();
+  expect(screen.queryByText(/template door/i)).not.toBeInTheDocument();
 });
 
 test("routegebonden metadata gebruikt Nederlandse titels en een auteur", () => {

@@ -14,9 +14,9 @@
 
 ## Acceptance Criteria
 
-- The footer displays the real property address (Bongerdlaan 3, 1747 CA Tuitjenhorn, Noord-Holland)
+- The footer displays the real property address (Bongerdlaan 3, locatienr. 227, 1747 CA Tuitjenhorn, Noord-Holland)
 - A real phone number is displayed
-- A real email address is displayed
+- `vakantieopdebongerd@proton.me` is displayed with a matching `mailto:` link, using the shared `SITE_EMAIL` configuration
 - All footer labels and link text are in Dutch
 - The footer is identical across all pages
 

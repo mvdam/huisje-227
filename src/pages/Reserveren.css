@@ -26,14 +26,6 @@
   color: var(--color-text-light);
 }
 
-.reserveren-hero-heading {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 0 0 1rem;
-  color: var(--color-text-light);
-}
-
 .reserveren-breadcrumb {
   list-style: none;
   display: flex;
@@ -72,11 +64,6 @@
 .reserveren-availability-intro {
   color: var(--color-text-secondary);
   margin-bottom: 1.5rem;
-}
-
-.reserveren-calendar-year {
-  margin: 0 0 1rem;
-  color: var(--color-text-primary);
 }
 
 .reserveren-year-tabs {
@@ -182,15 +169,6 @@
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 4rem;
-}
-
-/* ===== Reservation Form ===== */
-.reserveren-form h2,
-.reserveren-details h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  color: var(--color-text-primary);
 }
 
 .reserveren-form-field {
@@ -309,29 +287,20 @@
   padding: 5rem 1.5rem;
 }
 
-.reserveren-cta h2 {
-  color: var(--color-text-light);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .reserveren-hero-heading {
-    font-size: 2.2rem;
-  }
 
   .reserveren-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
 }
 
 @media (hover: none) {
   .reserveren-hero,
   .reserveren-cta {
     background-attachment: scroll;
-  }
+}
 }
 
 .week-block:not(:disabled) {
@@ -369,4 +338,34 @@
 .reserveren-price-total {
   font-size: 1.2rem;
   font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .reserveren-form,
+  .reserveren-details,
+  .reserveren-form-field {
+    min-width: 0;
+}
+
+  .reserveren-form-field {
+    margin-bottom: 1.1rem;
+}
+
+  .reserveren-form-field input,
+  .reserveren-form-field select,
+  .reserveren-form-field textarea {
+    min-width: 0;
+    min-height: 50px;
+    font-size: 16px;
+}
+
+  .reserveren-form .reserveren-btn-primary {
+    width: 100%;
+    min-height: 50px;
+    white-space: normal;
+}
+
+  .reserveren-details a {
+    overflow-wrap: anywhere;
+}
 }

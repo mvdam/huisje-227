@@ -16,12 +16,17 @@
 - Whitespace is generous throughout the layout, creating an open and airy feel
 - The design supports a warm, inviting mood through color, imagery, and layout choices
 
+- All pages use the shared heading scale: serif page/section titles, bold sans-serif card/utility headings and consistent color/spacing by surface.
+- Photo backgrounds, footer headings and green category/pricing badges retain their shared high-contrast treatments; the pricing title remains non-white.
+
 ## Related Requirements
 
 - [FR-VD-040](../10-visual-design.md) — Holiday atmosphere with clean modern design
 - [FR-VD-041](../10-visual-design.md) — Prominent photography with card shadow depth
 - [FR-VD-042](../10-visual-design.md) — DM Serif Display + Inter font pairing
 - [FR-VD-043](../10-visual-design.md) — Generous whitespace for airy feel
+
+- [FR-VD-044 and FR-VD-045](../10-visual-design.md) — Shared heading hierarchy and contextual colors
 
 ## Status
 

@@ -34,6 +34,10 @@ const ROUTE_METADATA: Record<string, typeof DEFAULT_METADATA> = {
     description:
       "Ontdek de zwembaden, speeltuinen, restaurants en andere voorzieningen van vakantiepark Capfun De Bongerd.",
   },
+  "/fotos": {
+    title: `Foto’s | ${SITE_NAME}`,
+    description: "Bekijk alle foto’s van vakantiehuis 227, de tuin en vakantiepark Capfun De Bongerd.",
+  },
   "/contact": {
     title: `Contact | ${SITE_NAME}`,
     description:

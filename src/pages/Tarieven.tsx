@@ -97,7 +97,7 @@ export default function Tarieven() {
       {/* CTA */}
       <section
         className="tarieven-cta"
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-2.jpeg") }}
       >
         <div className="tarieven-cta-overlay" />
         <div className="tarieven-cta-inner">

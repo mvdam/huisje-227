@@ -26,14 +26,6 @@
   color: var(--color-text-light);
 }
 
-.huisje-hero-heading {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 0 0 1rem;
-  color: var(--color-text-light);
-}
-
 .huisje-breadcrumb {
   list-style: none;
   display: flex;
@@ -136,13 +128,6 @@
   padding: 5rem 1.5rem;
 }
 
-.huisje-section-heading {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--color-text-primary);
-}
-
 .huisje-section-subtext {
   color: var(--color-text-secondary);
   max-width: 700px;
@@ -159,12 +144,6 @@
 
 .huisje-intro-text {
   flex: 1;
-}
-
-.huisje-intro-text h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  color: var(--color-text-primary);
 }
 
 .huisje-intro-text p {
@@ -207,9 +186,6 @@
 }
 
 .huisje-facility-card h3 {
-  color: var(--color-primary);
-  font-size: 1.2rem;
-  margin: 0 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--color-primary);
 }
@@ -254,12 +230,6 @@
   padding: 5rem 1.5rem;
 }
 
-.huisje-cta h2 {
-  color: var(--color-text-light);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
 .huisje-btn-primary {
   display: inline-block;
   padding: 0.9rem 2.5rem;
@@ -286,38 +256,72 @@
 @media (max-width: 992px) {
   .huisje-facilities-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
+}
 }
 
 @media (max-width: 768px) {
-  .huisje-hero-heading {
-    font-size: 2.2rem;
-  }
 
   .huisje-intro {
     flex-direction: column;
-  }
+}
 
   .huisje-intro-image img {
     height: 300px;
-  }
+}
 
   .huisje-facilities-grid {
     grid-template-columns: 1fr;
-  }
+}
+
+  .huisje-availability {
+    padding: 1.5rem 1.25rem;
+}
 
   .huisje-availability-form {
-    flex-direction: column;
-  }
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    align-items: stretch;
+    text-align: left;
+}
 
   .huisje-availability-field {
-    flex: 1 1 100%;
-  }
+    grid-column: span 2;
+    min-width: 0;
+}
+
+  .huisje-availability-field:nth-child(-n + 2) {
+    grid-column: span 3;
+}
+
+  .huisje-availability-field input,
+  .huisje-availability-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0.75rem;
+    font-size: 16px;
+    text-align: left;
+}
+
+  .huisje-availability-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 0.25rem;
+    white-space: normal;
+}
 }
 
 @media (hover: none) {
   .huisje-hero,
   .huisje-cta {
     background-attachment: scroll;
-  }
+}
+}
+
+@media (max-width: 380px) {
+  .huisje-availability-field:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+}
 }

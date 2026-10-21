@@ -113,7 +113,7 @@ export default function HetHuisje() {
       {/* 1. Hero */}
       <section
         className="huisje-hero"
-        style={{ backgroundImage: publicAssetUrl("images/hero_3.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-4.jpeg") }}
       >
         <div className="huisje-hero-overlay" />
         <div className="huisje-hero-content">
@@ -216,8 +216,8 @@ export default function HetHuisje() {
           </div>
           <div className="huisje-intro-image">
             <img
-              src={publicAsset("images/img_1.jpg")}
-              alt="Vakantiehuis op Capfun De Bongerd"
+              src={publicAsset("images/slider/slider-2.jpeg")}
+              alt="Vakantiehuis 227 met terras en trampoline"
             />
           </div>
         </div>
@@ -276,7 +276,7 @@ export default function HetHuisje() {
       {/* 5. CTA */}
       <section
         className="huisje-cta"
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-1.jpeg") }}
       >
         <div className="huisje-cta-overlay" />
         <div className="huisje-cta-inner">

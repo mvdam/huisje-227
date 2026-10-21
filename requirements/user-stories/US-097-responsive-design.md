@@ -10,6 +10,9 @@
 
 ## Acceptance Criteria
 
+- On phones, homepage and house-page availability forms fill their container in a left-aligned grid: arrival/departure share a row above 380px and stack at narrower widths; adults, children and baby counts share a row; the action button fills a separate row.
+- Contact and reservation controls and action buttons fill their available width, have at least 50px touch height and 16px text, and do not overflow with native date controls or long email addresses.
+
 - The website is usable on viewports from 320px to 2560px wide
 - No horizontal scrollbar appears at any supported viewport width
 - Content reflows into a single column on narrow viewports (<576px) without loss of information
@@ -25,6 +28,7 @@
 - [FR-A-022](../11-accessibility.md) — Single-column reflow on narrow viewports
 - [FR-A-023](../11-accessibility.md) — Proportional image/media scaling
 - [FR-A-024](../11-accessibility.md) — Minimum 16px base font size
+- [FR-A-025](../11-accessibility.md) — Mobile form grids, full-width actions and comfortable controls
 
 ## Status
 

@@ -8,7 +8,7 @@ export default function HetPark() {
       {/* 1. Hero */}
       <section
         className="park-hero"
-        style={{ backgroundImage: publicAssetUrl("images/hero_3.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-25.jpeg") }}
       >
         <div className="park-hero-overlay" />
         <div className="park-hero-content">
@@ -280,7 +280,7 @@ export default function HetPark() {
       {/* 4. CTA */}
       <section
         className="park-cta"
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-16.jpeg") }}
       >
         <div className="park-cta-overlay" />
         <div className="park-cta-inner">

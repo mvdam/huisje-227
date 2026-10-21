@@ -55,3 +55,7 @@ Compiled successfully.
 ```
 
 De in-app browser was in deze sessie niet beschikbaar. Responsive en toetsenbordconformiteit zijn daarom gecontroleerd via CSS/DOM-inspectie, componenttests en een succesvolle productiebuild; een aanvullende visuele browserronde blijft aanbevolen bij de volgende releasecontrole.
+
+## Later scope change — 21 October 2026
+
+The newsletter feature, footer social links and template attribution were subsequently removed by product decision. Earlier newsletter and social-link findings above describe the historical audit state, not current requirements. See [current footer scope](08-footer.md).

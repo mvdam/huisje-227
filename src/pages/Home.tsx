@@ -1,3 +1,4 @@
+import { SLIDER_ALT_TEXTS } from "../data/photos";
 import {
   useState,
   useEffect,
@@ -16,41 +17,7 @@ const SLIDER_IMAGES = Array.from(
   (_, i) => publicAsset(`images/slider/slider-${i + 1}.jpeg`),
 );
 
-const SLIDER_ALT_TEXTS = [
-  "Tuin van het vakantiehuis met terras en grasveld",
-  "Terras en overdekte loungehoek bij het vakantiehuis",
-  "Loungebank en vuurtafel onder de partytent",
-  "Woonkamer met hoekbank en openslaande tuindeuren",
-  "Lichte woon- en eetkamer van het vakantiehuis",
-  "Keuken van het vakantiehuis",
-  "Slaapkamer met stapelbed",
-  "Tweede slaapkamer van het vakantiehuis",
-  "Slaapkamer met tweepersoons boxspring",
-  "Badkamer met douche en toilet",
-  "Schuur met koelkast, wasmachine en droger",
-  "Entree van vakantiepark Capfun De Bongerd",
-  "Restaurantgebouw op Capfun De Bongerd",
-  "Entree van speelparadijs Holle Bolle Boom",
-  "Entree van het buitenwaterpark",
-  "Buitenzwembad met overkapping en ligweide",
-  "Ondiep kinderbad onder een rieten parasol",
-  "Waterspeeltuin met glijbanen",
-  "Parkmascotte bij de waterglijbaan",
-  "Piraten-speeltuin op de ligweide",
-  "Speelkasteel met glijbanen",
-  "Pumptrackbaan op het vakantiepark",
-  "Speelvijver en groene ligweide",
-  "Balie van de parkshop",
-  "Luchtfoto van het waterpark en vakantiepark",
-  "Klimtoestel in de binnenspeeltuin",
-  "Speelgedeelte voor jonge kinderen in de binnenspeeltuin",
-  "Speelvijver met boomvormige glijbaan",
-  "Avondvoorstelling met verlichte parkfiguren",
-  "Podium van het animatietheater",
-  "Glijbanen in het binnenzwembad",
-  "Waterspeeltoestel in het binnenzwembad",
-  "Parkmascotte aan tafel tijdens kinderanimatie",
-];
+
 
 function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -560,7 +527,7 @@ function TabColumn({
 
 const HIGHLIGHT_CARDS = [
   {
-    img: publicAsset("images/img_1.jpg"),
+    img: publicAsset("images/slider/slider-1.jpeg"),
     title: "Ruime zonnige tuin",
     sub: "Loungen & BBQ",
   },
@@ -588,7 +555,7 @@ const ACTIVITY_CARDS = [
     desc: "Lekker klimmmen en klauteren in het Kasteel? Of is de pumptrack meer jouw ding? Of het speel/klimeiland? Of heb je meer zin in midgetgolf? Het kan allemaal!",
   },
   {
-    img: publicAsset("images/slider/slider-33.jpeg"),
+    img: publicAsset("images/slider/slider-14.jpeg"),
     title: "Eten",
     desc: "Lekker pannenkoeken eten in Pannenkoekenhuis Wafelien? Of kies je voor Cafe/Restaurant het Klokhuis? En anders kun je altijd terecht bij de snackbar of de pizzeria. Voor elk wat wils!",
   },
@@ -838,13 +805,13 @@ export default function Home() {
           </div>
           <div className="home-welcome-images">
             <img
-              src={publicAsset("images/img_1.jpg")}
-              alt="Vakantiehuis op Capfun De Bongerd"
+              src={publicAsset("images/slider/slider-2.jpeg")}
+              alt="Vakantiehuis 227 met terras, eettafel en trampoline"
               className="home-welcome-img-main"
             />
             <img
-              src={publicAsset("images/food-1.jpg")}
-              alt="Barbecue in de tuin"
+              src={publicAsset("images/slider/slider-3.jpeg")}
+              alt="Overdekte loungehoek met barbecue bij het huisje"
               className="home-welcome-img-accent"
             />
           </div>
@@ -985,6 +952,9 @@ export default function Home() {
             &#8250;
           </button>
         </div>
+        <p className="home-gallery-more">
+          <Link to="/fotos" className="home-btn-primary">Bekijk alle foto’s</Link>
+        </p>
       </section>
 
       {videoOpen && (
@@ -1139,7 +1109,7 @@ export default function Home() {
       <section
         className="home-cta"
         data-reveal
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg") }}
       >
         <div className="home-cta-overlay" />
         <div className="home-cta-inner">

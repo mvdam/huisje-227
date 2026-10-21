@@ -43,3 +43,11 @@ Stel de prijs in via `website-content/pricing.json`: `weeklyRate` is de volledig
 Onder `summerHolidays` staat per jaar de gecombineerde Nederlandse zomervakantie: van de eerste vakantiedag in Noord, Midden of Zuid tot en met de laatste vakantiedag van deze regio’s. `start` is inclusief; `end` is exclusief en dus de dag na de laatste vakantiedag. Voor 2027 loopt het volledige tarief van 10 juli tot en met 5 september (`end`: `2027-09-06`). De datums voor 2026–2030 zijn gebaseerd op [de officiële schoolvakantieregeling, artikel 6](https://zoek.officielebekendmakingen.nl/stcrt-2024-19237.html) en [Rijksoverheid 2027](https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/zomervakantie/zomervakantie-2027).
 
 De huurprijs wordt per kalendernacht berekend: weekprijs gedeeld door zeven, met het zomertarief of 75%-tarief van die nacht. Bij een verblijf over een tariefgrens worden beide tarieven gecombineerd; het totaal wordt afgerond op centen. Borg en optionele eindschoonmaak vallen buiten de huurprijs. Voeg voor een nieuw jaar ook de officiële zomervakantiedatums toe; zonder deze datums toont het formulier geen totaal en vraagt het om contact. Wijzigingen worden zichtbaar na bouwen en publiceren.
+
+## Formulieren via WhatsApp
+
+Contact- en reserveringsformulieren openen een voorbereid bericht aan Martin via WhatsApp. Het centrale ontvangernummer staat als `WHATSAPP_RECIPIENT` in `src/config/site.ts` (`31651190382`). De bezoeker controleert het bericht en drukt in WhatsApp op Verzenden. De website bevestigt geen verzending of boeking en wijzigt reserveringen niet automatisch. Contactgegevens blijven beschikbaar als alternatief. Er is geen backend of API-sleutel nodig.
+
+## Fotopagina
+
+De pagina `/fotos` toont alle foto’s rechtstreeks uit `public/images/slider`, in natuurlijke bestandsnaamvolgorde. Ondersteund: JPG/JPEG, PNG, WebP en AVIF (ook hoofdletterextensies). Voeg foto’s toe of verwijder ze in deze map en bouw/publiceer opnieuw; de nieuwe pagina heeft geen handmatige bestandslijst. Beschrijvende Nederlandse alt-teksten staan in `src/data/photos.ts` en worden gedeeld met de bestaande homepagegalerij. Geef nieuwe foto’s daar een passende beschrijving; de automatische bestandsdetectie werkt onafhankelijk van deze metadata.

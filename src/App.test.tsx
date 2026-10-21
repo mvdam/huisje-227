@@ -16,6 +16,7 @@ test("renders navigation with all menu labels and logo", () => {
     "Aankomst & Vertrek",
     "Tarieven & Voorwaarden",
     "Het Park",
+    "Foto’s",
     "Contact",
     "Reserveren",
   ];

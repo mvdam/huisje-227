@@ -26,14 +26,6 @@
   color: var(--color-text-light);
 }
 
-.contact-hero-heading {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 0 0 1rem;
-  color: var(--color-text-light);
-}
-
 .contact-breadcrumb {
   list-style: none;
   display: flex;
@@ -73,15 +65,6 @@
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 4rem;
-}
-
-/* ===== Contact Form ===== */
-.contact-form h2,
-.contact-details h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  color: var(--color-text-primary);
 }
 
 .contact-notice {
@@ -192,10 +175,6 @@
   padding: 0 1.5rem 4rem;
 }
 
-.contact-map-heading {
-  margin-bottom: 1rem;
-}
-
 .contact-map-container {
   border-radius: 12px;
   overflow: hidden;
@@ -228,27 +207,48 @@
   padding: 5rem 1.5rem;
 }
 
-.contact-cta h2 {
-  color: var(--color-text-light);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .contact-hero-heading {
-    font-size: 2.2rem;
-  }
 
   .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
 }
 
 @media (hover: none) {
   .contact-hero,
   .contact-cta {
     background-attachment: scroll;
-  }
+}
+}
+
+@media (max-width: 768px) {
+  .contact-form,
+  .contact-details,
+  .contact-form-field {
+    min-width: 0;
+}
+
+  .contact-form-field {
+    margin-bottom: 1.1rem;
+}
+
+  .contact-form-field input,
+  .contact-form-field select,
+  .contact-form-field textarea {
+    min-width: 0;
+    min-height: 50px;
+    font-size: 16px;
+}
+
+  .contact-form .contact-btn-primary {
+    width: 100%;
+    min-height: 50px;
+    white-space: normal;
+}
+
+  .contact-details a {
+    overflow-wrap: anywhere;
+}
 }

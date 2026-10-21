@@ -26,14 +26,6 @@
   color: var(--color-text-light);
 }
 
-.aankomst-hero-heading {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 0 0 1rem;
-  color: var(--color-text-light);
-}
-
 .aankomst-breadcrumb {
   list-style: none;
   display: flex;
@@ -78,13 +70,6 @@
   font-size: 1.05rem;
 }
 
-/* ===== Section Heading ===== */
-.aankomst-section-heading {
-  color: var(--color-primary);
-  font-size: 1.8rem;
-  margin: 0 0 2rem;
-}
-
 /* ===== Info Cards ===== */
 .aankomst-cards-grid {
   display: grid;
@@ -108,9 +93,6 @@
 }
 
 .aankomst-card h3 {
-  color: var(--color-primary);
-  font-size: 1.2rem;
-  margin: 0 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--color-primary);
 }
@@ -173,12 +155,6 @@
   padding: 5rem 1.5rem;
 }
 
-.aankomst-cta h2 {
-  color: var(--color-text-light);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
 .aankomst-btn-primary {
   display: inline-block;
   padding: 0.9rem 2.5rem;
@@ -205,18 +181,12 @@
 @media (max-width: 992px) {
   .aankomst-cards-grid {
     grid-template-columns: 1fr;
-  }
 }
-
-@media (max-width: 768px) {
-  .aankomst-hero-heading {
-    font-size: 2.2rem;
-  }
 }
 
 @media (hover: none) {
   .aankomst-hero,
   .aankomst-cta {
     background-attachment: scroll;
-  }
+}
 }

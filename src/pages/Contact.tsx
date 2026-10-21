@@ -1,14 +1,26 @@
+import { SITE_EMAIL } from "../config/site";
 import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
+import WhatsAppHandoff from "../components/WhatsAppHandoff";
+import { contactMessage, whatsappUrl, openWhatsApp } from "../utils/whatsapp";
 import { publicAssetUrl } from "../utils/publicAsset";
 import "./Contact.css";
 
 export default function Contact() {
-  const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitAttempted(true);
+    setPreparedUrl(null);
+    setSubmitError("");
+    if (!e.currentTarget.reportValidity()) {
+      setSubmitError("Vul alle verplichte velden correct in.");
+      return;
+    }
+    const url = whatsappUrl(contactMessage(new FormData(e.currentTarget)));
+    setPreparedUrl(url);
+    openWhatsApp(url);
   };
 
   return (
@@ -16,7 +28,7 @@ export default function Contact() {
       {/* Hero */}
       <section
         className="contact-hero"
-        style={{ backgroundImage: publicAssetUrl("images/hero_3.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-2.jpeg") }}
       >
         <div className="contact-hero-overlay" />
         <div className="contact-hero-content">
@@ -43,16 +55,17 @@ export default function Contact() {
           <div className="contact-form">
             <h2>Stuur ons een bericht</h2>
             <p className="contact-notice">
-              Online versturen is nog niet beschikbaar. Vul het formulier
-              gerust in en neem daarna telefonisch of per e-mail contact met
-              ons op.
+              WhatsApp opent met je ingevulde bericht aan Martin. Controleer je
+              bericht en druk in WhatsApp op Verzenden.
             </p>
-            <form aria-label="Contactformulier" onSubmit={handleSubmit}>
+            <form aria-label="Contactformulier" onSubmit={handleSubmit}
+              onChange={() => { setPreparedUrl(null); setSubmitError(""); }}>
                 <div className="contact-form-field">
                   <label htmlFor="contact-naam">Naam</label>
                   <input
                     type="text"
                     id="contact-naam"
+                    name="naam"
                     placeholder="Uw naam"
                     required
                   />
@@ -62,6 +75,7 @@ export default function Contact() {
                   <input
                     type="tel"
                     id="contact-telefoon"
+                    name="telefoon"
                     placeholder="Uw telefoonnummer"
                     required
                   />
@@ -71,6 +85,7 @@ export default function Contact() {
                   <input
                     type="email"
                     id="contact-email"
+                    name="email"
                     placeholder="Uw e-mailadres"
                     required
                   />
@@ -79,28 +94,26 @@ export default function Contact() {
                   <label htmlFor="contact-bericht">Bericht</label>
                   <textarea
                     id="contact-bericht"
+                    name="bericht"
                     placeholder="Uw bericht"
                     rows={6}
                     required
                   />
                 </div>
                 <button type="submit" className="contact-btn-primary">
-                  Verstuur bericht
+                  Verstuur via WhatsApp
                 </button>
             </form>
-            {submitAttempted && (
-              <p className="contact-notice" role="status">
-                Er is niets verstuurd. Mail je bericht naar{" "}
-                <a href="mailto:bongerd227@gmail.com">bongerd227@gmail.com</a>
-                , of bel Nikki of Martin.
-              </p>
-            )}
+            {submitError && <p role="alert">{submitError}</p>}
+            {preparedUrl && <WhatsAppHandoff url={preparedUrl} />}
           </div>
 
           <div className="contact-details">
             <h2>Contactgegevens</h2>
             <address>
               Capfun De Bongerd
+              <br />
+              Locatienr. 227
               <br />
               Bongerdlaan 3<br />
               1747 CA Tuitjenhorn
@@ -119,7 +132,7 @@ export default function Contact() {
               </li>
               <li>
                 E-mail:{" "}
-                <a href="mailto:bongerd227@gmail.com">bongerd227@gmail.com</a>
+                <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
               </li>
             </ul>
           </div>
@@ -145,7 +158,7 @@ export default function Contact() {
       {/* CTA */}
       <section
         className="contact-cta"
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-1.jpeg") }}
       >
         <div className="contact-cta-overlay" />
         <div className="contact-cta-inner">

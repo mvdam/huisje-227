@@ -1,3 +1,4 @@
+import { SITE_EMAIL } from "../config/site";
 import { useState, FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -8,6 +9,8 @@ import {
   getAvailabilityStatus,
   parseLocalDate,
 } from "../data/reservations";
+import WhatsAppHandoff from "../components/WhatsAppHandoff";
+import { bookingMessage, whatsappUrl, openWhatsApp } from "../utils/whatsapp";
 import { publicAssetUrl } from "../utils/publicAsset";
 import "./Reserveren.css";
 import { formatPrice, getStayPrice } from "../data/pricing";
@@ -73,7 +76,8 @@ export default function Reserveren() {
   );
   const [kinderen, setKinderen] = useState(searchParams.get("kinderen") || "0");
   const [baby, setBaby] = useState(searchParams.get("baby") || "0");
-  const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState("");
   const visibleWeeksByYear = Object.fromEntries(
     RESERVATION_YEARS.map((year) => [
       year,
@@ -92,9 +96,21 @@ export default function Reserveren() {
   const stayPrice = getStayPrice(aankomst, vertrek);
   const availabilityStatus = getAvailabilityStatus(aankomst, vertrek);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitAttempted(true);
+    setPreparedUrl(null);
+    setSubmitError("");
+    if (!e.currentTarget.reportValidity()) {
+      setSubmitError("Vul alle verplichte velden correct in.");
+      return;
+    }
+    if (availabilityStatus !== "available" || !stayPrice) {
+      setSubmitError("Deze periode kan niet worden aangevraagd. Kies beschikbare datums met een huurprijs, of neem contact met ons op.");
+      return;
+    }
+    const url = whatsappUrl(bookingMessage(new FormData(e.currentTarget), stayPrice));
+    setPreparedUrl(url);
+    openWhatsApp(url);
   };
 
   return (
@@ -102,7 +118,7 @@ export default function Reserveren() {
       {/* Hero */}
       <section
         className="reserveren-hero"
-        style={{ backgroundImage: publicAssetUrl("images/hero_3.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg") }}
       >
         <div className="reserveren-hero-overlay" />
         <div className="reserveren-hero-content">
@@ -154,6 +170,8 @@ export default function Reserveren() {
                     disabled={booked}
                     aria-pressed={selected}
                     onClick={() => {
+                      setPreparedUrl(null);
+                      setSubmitError("");
                       setAankomst(start);
                       setVertrek(end);
                     }}
@@ -180,16 +198,17 @@ export default function Reserveren() {
             <h2>Boek ons huisje</h2>
             <p>Aankomst op zaterdag na 12:00. Vertrek op zaterdag voor 10:00.</p>
             <p className="reserveren-notice">
-              Online aanvragen versturen is nog niet beschikbaar. Vul het
-              formulier gerust in om je periode te controleren en neem daarna
-              telefonisch of per e-mail contact met ons op.
+              WhatsApp opent met je aanvraag aan Martin. Controleer je bericht
+              en druk in WhatsApp op Verzenden. Je boeking is definitief na onze bevestiging.
             </p>
-            <form aria-label="Reserveringsformulier" onSubmit={handleSubmit}>
+            <form aria-label="Reserveringsformulier" onSubmit={handleSubmit}
+              onChange={() => { setPreparedUrl(null); setSubmitError(""); }}>
                 <div className="reserveren-form-field">
                   <label htmlFor="reserveren-naam">Naam</label>
                   <input
                     type="text"
                     id="reserveren-naam"
+                    name="naam"
                     placeholder="Uw naam"
                     required
                   />
@@ -199,6 +218,7 @@ export default function Reserveren() {
                   <input
                     type="tel"
                     id="reserveren-telefoon"
+                    name="telefoon"
                     placeholder="Uw telefoonnummer"
                     required
                   />
@@ -208,6 +228,7 @@ export default function Reserveren() {
                   <input
                     type="email"
                     id="reserveren-email"
+                    name="email"
                     placeholder="Uw e-mailadres"
                     required
                   />
@@ -217,6 +238,7 @@ export default function Reserveren() {
                   <input
                     type="date"
                     id="reserveren-aankomst"
+                    name="aankomst"
                     required
                     min={new Date().toISOString().split("T")[0]}
                     value={aankomst}
@@ -228,6 +250,7 @@ export default function Reserveren() {
                   <input
                     type="date"
                     id="reserveren-vertrek"
+                    name="vertrek"
                     required
                     min={aankomst || new Date().toISOString().split("T")[0]}
                     value={vertrek}
@@ -275,6 +298,7 @@ export default function Reserveren() {
                   <label htmlFor="reserveren-volwassenen">Volwassenen</label>
                   <select
                     id="reserveren-volwassenen"
+                    name="volwassenen"
                     required
                     value={volwassenen}
                     onChange={(e) => setVolwassenen(e.target.value)}
@@ -287,6 +311,7 @@ export default function Reserveren() {
                   <label htmlFor="reserveren-kinderen">Kinderen</label>
                   <select
                     id="reserveren-kinderen"
+                    name="kinderen"
                     required
                     value={kinderen}
                     onChange={(e) => setKinderen(e.target.value)}
@@ -300,6 +325,7 @@ export default function Reserveren() {
                   <label htmlFor="reserveren-baby">Baby</label>
                   <select
                     id="reserveren-baby"
+                    name="baby"
                     required
                     value={baby}
                     onChange={(e) => setBaby(e.target.value)}
@@ -312,26 +338,25 @@ export default function Reserveren() {
                   <label htmlFor="reserveren-opmerkingen">Opmerkingen</label>
                   <textarea
                     id="reserveren-opmerkingen"
+                    name="opmerkingen"
                     placeholder="Eventuele opmerkingen of vragen"
                     rows={4}
                   />
                 </div>
                 <button type="submit" className="reserveren-btn-primary">
-                  Reserveer nu
+                  Aanvragen via WhatsApp
                 </button>
             </form>
-            {submitAttempted && (
-              <p className="reserveren-unknown" role="status">
-                Er is niets verstuurd. Bel Nikki of Martin, of mail naar{" "}
-                <a href="mailto:bongerd227@gmail.com">bongerd227@gmail.com</a>.
-              </p>
-            )}
+            {submitError && <p role="alert">{submitError}</p>}
+            {preparedUrl && <WhatsAppHandoff url={preparedUrl} />}
           </div>
 
           <div className="reserveren-details">
             <h2>Contactgegevens</h2>
             <address>
               Capfun De Bongerd
+              <br />
+              Locatienr. 227
               <br />
               Bongerdlaan 3<br />
               1747 CA Tuitjenhorn
@@ -350,7 +375,7 @@ export default function Reserveren() {
               </li>
               <li>
                 E-mail:{" "}
-                <a href="mailto:bongerd227@gmail.com">bongerd227@gmail.com</a>
+                <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
               </li>
             </ul>
           </div>
@@ -360,7 +385,7 @@ export default function Reserveren() {
       {/* CTA */}
       <section
         className="reserveren-cta"
-        style={{ backgroundImage: publicAssetUrl("images/hero_4.jpg") }}
+        style={{ backgroundImage: publicAssetUrl("images/slider/slider-5.jpeg") }}
       >
         <div className="reserveren-cta-overlay" />
         <div className="reserveren-cta-inner">

@@ -26,14 +26,6 @@
   color: var(--color-text-light);
 }
 
-.tarieven-hero-heading {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 0 0 1rem;
-  color: var(--color-text-light);
-}
-
 .tarieven-breadcrumb {
   list-style: none;
   display: flex;
@@ -80,12 +72,10 @@
 }
 
 .tarieven-price-label {
-  font-size: 1rem;
-  margin: 0 0 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.9;
-  font-weight: 400;
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: var(--heading-badge-bg);
 }
 
 .tarieven-price-amount {
@@ -94,13 +84,6 @@
   font-weight: 700;
   margin: 0;
   color: var(--color-text-light);
-}
-
-/* ===== Section Heading ===== */
-.tarieven-section-heading {
-  color: var(--color-primary);
-  font-size: 1.8rem;
-  margin: 0 0 2rem;
 }
 
 /* ===== Info Cards ===== */
@@ -126,9 +109,6 @@
 }
 
 .tarieven-card h3 {
-  color: var(--color-primary);
-  font-size: 1.2rem;
-  margin: 0 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--color-primary);
 }
@@ -180,12 +160,6 @@
   padding: 5rem 1.5rem;
 }
 
-.tarieven-cta h2 {
-  color: var(--color-text-light);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
 .tarieven-btn-primary {
   display: inline-block;
   padding: 0.9rem 2.5rem;
@@ -212,26 +186,23 @@
 @media (max-width: 992px) {
   .tarieven-cards-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
+}
 }
 
 @media (max-width: 768px) {
-  .tarieven-hero-heading {
-    font-size: 2.2rem;
-  }
 
   .tarieven-price-amount {
     font-size: 2.5rem;
-  }
+}
 
   .tarieven-cards-grid {
     grid-template-columns: 1fr;
-  }
+}
 }
 
 @media (hover: none) {
   .tarieven-hero,
   .tarieven-cta {
     background-attachment: scroll;
-  }
+}
 }

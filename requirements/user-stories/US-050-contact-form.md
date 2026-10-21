@@ -16,14 +16,14 @@
 
 - A contact form is displayed with fields: Naam, Telefoon, E-mail, Bericht
 - All labels are in Dutch
-- The submit button reads "Verstuur bericht"
-- When a backend is available, the form submits to a functioning endpoint and confirms successful delivery
-- Until then, the form clearly states that online sending is unavailable and never claims that a message was sent
+- The submit button reads “Verstuur via WhatsApp”
+- After validation, the form opens a prefilled WhatsApp inquiry to Martin at `0651190382`; the visitor presses Send in WhatsApp.
+- The UI explains that the visitor sends the prepared message in WhatsApp. Opening WhatsApp shall never claim delivery.
 
 ## Related Requirements
 
 - [FR-081](../06-contact.md) — Contact form fields
-- [FR-082](../06-contact.md) — Form backend submission
+- [FR-082](../06-contact.md) — WhatsApp handoff
 - [FR-083](../06-contact.md) — Dutch submit button label
 - [FR-084](../06-contact.md) — Dutch form labels
 
@@ -31,4 +31,6 @@
 
 - [x] Form UI and validation implemented — 2026-07-03
 - [x] Honest non-sending prototype message implemented — 2026-09-02
-- [ ] Backend delivery deferred by product decision — 2026-09-02
+- [x] WhatsApp handoff implemented and tested — 2026-10-21; supersedes the previously deferred backend requirement.
+
+See [WhatsApp submission](../17-whatsapp-form-submission.md) and [US-106](US-106-whatsapp-contact.md).

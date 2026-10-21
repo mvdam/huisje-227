@@ -1,32 +1,13 @@
-# US-071: Newsletter Subscription
-
-**As a** visitor,
-**I want to** subscribe to a newsletter,
-**so that** I can stay informed about availability and offers.
-
-## Source
-
-- [Footer.tsx](../../src/components/Footer.tsx)
-
-## Feature Area
-
-[Footer](../08-footer.md)
-
-## Acceptance Criteria
-
-- A newsletter subscription form is displayed in the footer
-- The form has an email input field and a submit button
-- All labels, placeholder text, and button text are in Dutch
-- When an integration is available, the form submits to a real email marketing service or backend from every page
-- Until then, the UI clearly states that subscription is unavailable and never shows a successful subscription
-
-## Related Requirements
-
-- [FR-103](../08-footer.md) — Newsletter form UI
-- [FR-104](../08-footer.md) — Newsletter form backend
+# US-071: Newsletter Subscription (Retired)
 
 ## Status
 
-- [x] Newsletter UI implemented — 2026-07-03
-- [x] Integration-unavailable message implemented — 2026-09-02
-- [ ] Newsletter integration deferred by product decision — 2026-09-02
+Retired by product decision on 21 October 2026. The previous feature is removed from scope; this story is retained for history and traceability.
+
+## Current Acceptance Criteria
+
+- The footer shall contain no newsletter form, subscription handler, unavailable message or newsletter integration.
+
+## Related Requirements
+
+[FR-103 and FR-104](../08-footer.md) — Removal of the former feature.

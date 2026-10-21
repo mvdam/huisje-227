@@ -12,7 +12,7 @@
 
 | ID | Requirement | Source |
 |----|------------|--------|
-| FR-001 | The system shall display a navigation menu with links to: Home, Het huisje, Aankomst & Vertrek, Tarieven & Voorwaarden, Het Park, Contact, and Reserveren | [Navigation.tsx](../src/components/Navigation.tsx) |
+| FR-001 | The system shall display a navigation menu with links to: Home, Het huisje, Aankomst & Vertrek, Tarieven & Voorwaarden, Het Park, Contact, Foto’s, and Reserveren | [Navigation.tsx](../src/components/Navigation.tsx) |
 | FR-002 | The system shall mark the current page's menu item with an `active` class | [Navigation.tsx](../src/components/Navigation.tsx) |
 | FR-003 | The system shall show/hide the navigation menu on mobile via a toggle button with fade animation (400ms) | [Navigation.tsx](../src/components/Navigation.tsx) |
 | FR-004 | The system shall apply a `scrolled` class to the site header when the user scrolls past 200px | [Navigation.tsx](../src/components/Navigation.tsx) |
@@ -20,7 +20,13 @@
 | FR-006 | The navigation menu shall be consistent across all pages, using the same Dutch labels and link targets | [Navigation.tsx](../src/components/Navigation.tsx) |
 | FR-007 | "Aankomst & Vertrek" and "Tarieven & Voorwaarden" shall each link to their own dedicated React route | [Navigation.tsx](../src/components/Navigation.tsx) |
 
+| FR-008 | Every route navigation shall immediately reset the viewport to the top-left without animation, including browser back/forward and repeated navigation. Native history scroll restoration shall not restore an old scroll position | [ScrollToTop.tsx](../src/components/ScrollToTop.tsx) |
+
 ## Observations
 
 - Sub-pages still use the original English template navigation labels. See `09-template-cleanup.md` FR-TC-001.
 - "Aankomst & Vertrek" and "Tarieven & Voorwaarden" are implemented as separate React routes.
+
+## Uitbreiding: fotopagina
+
+[FR-PHOTO-009](18-fotos-pagina.md) voegt “Foto’s” (`/fotos`) toe aan de gedeelde desktop- en mobiele hoofdnavigatie, met actieve-pagina-indicatie. Deze uitbreiding op FR-001/FR-002 is geïmplementeerd; zie [US-107](user-stories/US-107-fotos-pagina.md).

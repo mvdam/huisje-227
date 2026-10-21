@@ -58,8 +58,42 @@ The website uses the "Buitenleven" design system — a modern, light, muted-colo
 | FR-VD-042 | Typography shall use DM Serif Display for restrained display headings and Inter for body, navigation, forms and utility text | All pages |
 | FR-VD-043 | Whitespace (padding and margin) shall be generous throughout the layout to create an open, airy feel that supports the holiday ambiance                  | All pages |
 
+## Shared Heading System
+
+| ID | Requirement | Source |
+| --- | --- | --- |
+| FR-VD-044 | All pages shall use one shared heading hierarchy defined by CSS tokens in `src/index.css`: H1/H2 use DM Serif Display at weight 400; H3–H6 use Inter at weight 700. Sizes, line heights, default margins and colors shall be consistent by role and fluid on mobile, without per-page typography overrides or synthetic bold display text | All pages |
+| FR-VD-045 | Standard headings shall use dark moss green. On photo/CTA backgrounds, display headings shall be white; footer headings shall be light green. Category badges and “Prijs per week” shall use bold dark-green text on the same light-green background; the pricing title shall never be white. All contexts shall retain WCAG AA contrast | All pages |
+
+The shared scale is: page title `clamp(2.25rem, 5vw, 3.5rem)`, section title `clamp(1.65rem, 3vw, 2.15rem)`, card title `clamp(1.1rem, 1.5vw, 1.3rem)` and utility/badge title `1.05rem`. Headings use 1rem bottom spacing, with contextual 0.75rem for badges and 0.5rem below image-card titles. Decorative category capitalization and competing heading shadows are removed. Context-specific color is inherited through `--heading-color`; pages retain layout and decoration, not their own heading font/color scales.
+
 ## Observations
 
 - The Buitenleven palette is property-specific and inspired by the natural setting; it is not a literal copy of the park website.
 - Historical references to `#fffaf0`, `#5c8200`, Poppins/Open Sans, fixed 15px radii and directional shadows are superseded by the tokens above.
 - Color use remains subject to measured WCAG AA compliance; palette membership alone is not proof of sufficient contrast.
+
+## Hero Photography
+
+Each page shall use a distinct, locally available hero photo suited to its content. Maintain legible title and breadcrumb overlays and cover cropping on desktop and mobile.
+
+| Page | Hero image | Subject |
+| --- | --- | --- |
+| Home | `images/hero_4.jpg` | Existing landing image |
+| Het huisje | `images/slider/slider-4.jpeg` | Living room |
+| Het Park | `images/slider/slider-25.jpeg` | Waterpark overview |
+| Aankomst & Vertrek | `images/slider/slider-12.jpeg` | Park entrance |
+| Tarieven | `images/slider/slider-1.jpeg` | Garden |
+| Reserveren | `images/slider/slider-3.jpeg` | Covered lounge and barbecue |
+| Contact | `images/slider/slider-2.jpeg` | Exterior of holiday home 227 |
+
+## Content Image Review
+
+Photos shall depict the feature described by adjacent content, and gallery alternative text shall describe the actual image rather than infer it from a filename. All seven page routes were reviewed against the local photo collection.
+
+- Homepage garden highlight: `slider-1.jpeg`; welcome images: exterior `slider-2.jpeg` and covered lounge/barbecue `slider-3.jpeg`. A heater close-up shall not represent the entire garden or house, and mascot imagery shall not be described as a barbecue.
+- Homepage living room and kitchen highlights retain `img_2.jpg` and `img_3.jpg`, which show those rooms. Swimming and playing retain `slider-17.jpeg` and `slider-21.jpeg`; dining uses the pizzeria entrance `slider-14.jpeg`.
+- House introduction uses exterior `slider-2.jpeg`.
+- Gallery descriptions distinguish the kitchen (7), bunk room (8), minigolf (23), aerial park view (26), indoor water play (27–28), outdoor swimming pond (29), evening show (30), theatre (31), indoor playground (32) and restaurant (33).
+- Booking calls to action use house, garden or terrace photos. The park call to action uses outdoor swimming pool `slider-16.jpeg`; the reservation page’s house-view call to action uses living room `slider-5.jpeg`.
+- Existing image files, including owner-edited photos, shall be preserved when changing placement. Decorative backgrounds retain their contrast overlays.

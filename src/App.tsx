@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import RouteMetadata from "./components/RouteMetadata";
+import Fotos from "./pages/Fotos";
 import Home from "./pages/Home";
 import HetHuisje from "./pages/HetHuisje";
 import AankomstVertrek from "./pages/AankomstVertrek";
@@ -16,6 +18,7 @@ function App() {
     <BrowserRouter
       basename={import.meta.env.BASE_URL}
     >
+      <ScrollToTop />
       <RouteMetadata />
       <div className="App">
         <a href="#main-content" className="skip-link">
@@ -29,6 +32,7 @@ function App() {
             <Route path="/aankomst-vertrek" element={<AankomstVertrek />} />
             <Route path="/tarieven" element={<Tarieven />} />
             <Route path="/het-park" element={<HetPark />} />
+            <Route path="/fotos" element={<Fotos />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/reserveren" element={<Reserveren />} />
             <Route path="*" element={<h1>Pagina niet gevonden</h1>} />

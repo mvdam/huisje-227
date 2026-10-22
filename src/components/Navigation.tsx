@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { SITE_NAME } from "../config/site";
+import { publicAsset } from "../utils/publicAsset";
 import "./Navigation.css";
 
 const navItems = [
@@ -40,7 +41,7 @@ export default function Navigation() {
           className="site-logo"
           onClick={() => setMenuOpen(false)}
         >
-          {SITE_NAME}
+          <img src={publicAsset("images/branding/logo.png")} alt={SITE_NAME} width="880" height="440" />
         </NavLink>
         <button
           className="menu-toggle"

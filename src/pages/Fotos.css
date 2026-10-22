@@ -32,7 +32,8 @@
   border-radius: 24px;
   background: var(--color-primary-dark);
   color: white;
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
   cursor: pointer;
 }
 .photo-slider-toolbar button:hover:not(:disabled) { background: var(--color-secondary); }

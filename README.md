@@ -51,3 +51,9 @@ Contact- en reserveringsformulieren openen een voorbereid bericht aan Martin via
 ## Fotopagina
 
 De pagina `/fotos` toont alle foto’s rechtstreeks uit `public/images/slider`, in natuurlijke bestandsnaamvolgorde. Ondersteund: JPG/JPEG, PNG, WebP en AVIF (ook hoofdletterextensies). Voeg foto’s toe of verwijder ze in deze map en bouw/publiceer opnieuw; de nieuwe pagina heeft geen handmatige bestandslijst. Beschrijvende Nederlandse alt-teksten staan in `src/data/photos.ts` en worden gedeeld met de bestaande homepagegalerij. Geef nieuwe foto’s daar een passende beschrijving; de automatische bestandsdetectie werkt onafhankelijk van deze metadata.
+
+## Logo en iconen
+
+De gekozen identiteit is optie 2 met de mascotte en het chalet. `public/images/branding/logo.png` wordt gebruikt in header/footer; het bijpassende mascottehoofd staat in alle favicons en app-iconen. De deelafbeelding staat in `public/images/branding/social-preview.png`.
+
+De bronbestanden en de gebruikte imagegen-prompt staan in `design/branding`. Exporteer na een bronwijziging de formaten met `swift scripts/export-branding.swift` en `python3 scripts/export-favicons.py` (de Swift-export vereist macOS/AppKit). Deze export is niet nodig voor een normale websitebuild: de openbare bestanden zijn al opgeslagen.

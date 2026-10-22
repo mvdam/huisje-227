@@ -182,7 +182,7 @@
 }
 
 .home-btn-primary {
-  display: inline-block;
+  display: inline-flex;
   padding: 0.7rem 1.6rem;
   background: var(--color-accent-action);
   color: var(--color-text-light);
@@ -446,11 +446,16 @@
 
 .home-tabs {
   display: flex;
-  gap: 0;
+  gap: 0.5rem;
   margin-bottom: 2rem;
 }
 
 .home-tab-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 12px;
+  font-family: inherit;
+  line-height: 1.35;
   padding: 0.8rem 1.8rem;
   background: var(--color-tab-bg);
   color: var(--color-text-light);
@@ -461,13 +466,6 @@
   transition: all 0.25s ease;
 }
 
-.home-tab-btn:first-child {
-  border-radius: 12px 0 0 12px;
-}
-.home-tab-btn:last-child {
-  border-radius: 0 12px 12px 0;
-}
-
 .home-tab-btn.active {
   background: var(--color-primary);
   border-color: var(--color-primary);
@@ -475,12 +473,25 @@
 
 .home-tab-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
+}
+
+.home-tab-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2rem;
+}
+
+.home-tab-section {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .home-tab-column h4 {
   display: table;
+  justify-self: start;
   max-width: 100%;
   padding: 0.35rem 0.75rem;
   border-left: 3px solid var(--heading-badge-border);
@@ -501,8 +512,13 @@
 }
 
 .home-tab-column p {
+  margin: 0;
   color: var(--color-text-light);
   line-height: 1.6;
+}
+
+.home-tab-column li:last-child {
+  margin-bottom: 0;
 }
 
 /* ===== Reviews ===== */
@@ -619,14 +635,16 @@
 }
 
   .home-tabs {
-    flex-wrap: wrap;
-}
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
 
   .home-tab-btn {
-    flex: 1;
-    border-radius: 12px;
-    margin-bottom: 0.3rem;
-}
+    min-width: 0;
+    padding: 0.75rem 0.45rem;
+    font-size: 0.95rem;
+  }
 
   .home-highlights-grid,
   .home-activities-grid {
@@ -641,13 +659,18 @@
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem 0.75rem;
-    align-items: stretch;
+    align-items: start;
+    justify-items: stretch;
+    width: 100%;
+    min-width: 0;
     text-align: left;
 }
 
   .home-availability-field {
     grid-column: span 2;
+    width: 100%;
     min-width: 0;
+    align-items: stretch;
 }
 
   .home-availability-field:nth-child(-n + 2) {
@@ -656,18 +679,40 @@
 
   .home-availability-field input,
   .home-availability-field select {
+    display: block;
+    box-sizing: border-box;
     width: 100%;
+    max-width: 100%;
     min-width: 0;
-    min-height: 50px;
+    height: 52px;
+    min-height: 52px;
     padding: 0.75rem;
     font-size: 16px;
+    line-height: 1.5;
     text-align: left;
 }
+
+  /* Safari date controls otherwise use their own intrinsic width/alignment. */
+  .home-availability-field input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .home-availability-field input[type="date"]::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    text-align: left;
+  }
+
+  .home-availability-field input[type="date"]::-webkit-datetime-edit {
+    padding: 0;
+  }
 
   .home-availability-btn {
     grid-column: 1 / -1;
     width: 100%;
-    min-height: 50px;
+    min-height: 52px;
+    align-self: stretch;
+    justify-self: stretch;
     margin-top: 0.25rem;
     white-space: normal;
 }

@@ -8,7 +8,7 @@ function field(data: FormData, name: string): string {
 function contactLines(data: FormData): string[] {
   return [
     `Naam: ${field(data, "naam")}`,
-    `Telefoon: ${field(data, "telefoon")}`,
+    ...(field(data, "telefoon") ? [`Telefoon: ${field(data, "telefoon")}`] : []),
     `E-mail: ${field(data, "email")}`,
   ];
 }

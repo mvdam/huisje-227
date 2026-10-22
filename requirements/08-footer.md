@@ -20,12 +20,16 @@
 | FR-107 | The footer shall not display the “Template door …” attribution section | Product decision — 2026-10-21 |
 | FR-108 | The footer shall be consistent across all React routes                                                                                                                                          | [Footer.tsx](../src/components/Footer.tsx)            |
 
+## Brand
+
+The footer shows the approved mascot/chalet logo (option 2) in a separate row below both the contact details and quick links, above the copyright row: right-aligned with two columns, centered when those columns stack into one (at 768px and below), with alternative text “Vakantie op de Bongerd”; the logo keeps its proportions and fits narrow screens. See [FR-VD-050](10-visual-design.md).
+
 ## Contrast
 
 Footer headings shall use bold light-green text on the dark background with at least 4.5:1 contrast. Contact and navigation links shall remain readable, as required by [FR-A-001](11-accessibility.md).
 
 ## Current Scope
 
-The footer contains two columns: contact details and Dutch navigation links. The bottom row retains the site copyright and website link. Columns stack on phones.
+The footer contains two columns: contact details and Dutch navigation links. The bottom row retains the site copyright and website link. Columns stack on phones. At 768px and below, quick links have no extra list margins or gaps between items; each link retains a 44px minimum touch height.
 
 Newsletter UI/integration (US-071), social links (US-072), and template attribution were removed by product decision on 21 October 2026. The earlier newsletter deferral is superseded by removal from scope. Existing story IDs are retained for traceability.

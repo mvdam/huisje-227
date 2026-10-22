@@ -22,7 +22,7 @@ focus_track: "quality"
 
 - The recipient is Martin at 0651190382, using wa.me/31651190382.
 - The button reads “Verstuur via WhatsApp”.
-- A valid contact form produces a Dutch inquiry with name, phone, email and message. Missing required fields or an invalid email prevent opening WhatsApp.
+- A valid contact form produces a Dutch inquiry with name, email and message, plus phone if supplied. Phone is optional; leaving it blank does not block the handoff. Missing required fields or an invalid email prevent opening WhatsApp.
 - The visitor reviews the message and presses Send in WhatsApp; the website never claims the message was delivered.
 - Entries remain available when returning or cancelling; phone/email alternatives remain visible.
 - The message preserves Dutch accents, special characters and line breaks through URL encoding.

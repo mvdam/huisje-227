@@ -82,9 +82,37 @@
     gap: 0.5rem;
 }
 
+  .footer-links {
+    margin: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 0;
+  }
+
   .footer-links a {
-    display: inline-flex;
+    display: flex;
     min-height: 44px;
     align-items: center;
+  }
 }
+
+.footer-brand-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.footer-brand {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer-brand-row {
+    justify-content: center;
+  }
 }

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { publicAsset } from "../utils/publicAsset";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "../config/site";
 
 const DEFAULT_METADATA = {
@@ -102,6 +103,13 @@ export default function RouteMetadata() {
     setPropertyMeta("og:title", metadata.title);
     setPropertyMeta("og:description", metadata.description);
     setPropertyMeta("og:url", canonicalUrl);
+    const brandImage = `${SITE_URL}${publicAsset("images/branding/social-preview.png")}`;
+    setPropertyMeta("og:image", brandImage);
+    setPropertyMeta("og:image:alt", `${SITE_NAME} — huisje 227`);
+    setPropertyMeta("og:image:width", "1200");
+    setPropertyMeta("og:image:height", "630");
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:image", brandImage);
     setCanonical(canonicalUrl);
   }, [pathname]);
 

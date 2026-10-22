@@ -21,6 +21,10 @@
 - Base font size is at least 16px; text is readable without zooming on mobile devices
 - Navigation collapses into a mobile-friendly menu on small screens
 
+- In iPhone portrait Safari, the homepage date fields and guest selects align to the grid, use equal 52px control heights, and stay within their columns. Native date text is left-aligned and the native date picker remains operable.
+
+- On iPhone portrait layouts, the amenities tabs have equal-width columns, separate borders and identical rounded corners. Every amenities category uses the same 2rem preceding gap (including the transition between stacked desktop columns) and 0.75rem between its heading and content.
+
 ## Related Requirements
 
 - [FR-A-020](../11-accessibility.md) — Responsive layout 320px–2560px

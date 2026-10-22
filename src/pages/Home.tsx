@@ -12,12 +12,9 @@ import { publicAsset, publicAssetUrl } from "../utils/publicAsset";
 import { SITE_NAME } from "../config/site";
 import "./Home.css";
 
-const SLIDER_IMAGES = Array.from(
-  { length: 33 },
-  (_, i) => publicAsset(`images/slider/slider-${i + 1}.jpeg`),
+const SLIDER_IMAGES = Array.from({ length: 33 }, (_, i) =>
+  publicAsset(`images/slider/slider-${i + 1}.jpeg`),
 );
-
-
 
 function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -502,7 +499,7 @@ function TabColumn({
   return (
     <div className="home-tab-column">
       {data.map((section) => (
-        <div key={section.title}>
+        <div className="home-tab-section" key={section.title}>
           {section.heading ? (
             <h4>
               <span className="home-tab-category-heading">{section.title}</span>
@@ -581,7 +578,9 @@ export default function Home() {
   const [videoOpen, setVideoOpen] = useState(false);
   const [heroOffset, setHeroOffset] = useState(0);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const motionBehavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+  const motionBehavior: ScrollBehavior = prefersReducedMotion
+    ? "auto"
+    : "smooth";
   const galleryRef = useRef<HTMLDivElement>(null);
   const galleryPaused = useRef(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -877,7 +876,9 @@ export default function Home() {
             }}
             onBlur={(event) => {
               if (
-                !event.currentTarget.contains(event.relatedTarget as Node | null)
+                !event.currentTarget.contains(
+                  event.relatedTarget as Node | null,
+                )
               ) {
                 galleryPaused.current = false;
               }
@@ -925,10 +926,7 @@ export default function Home() {
                   }
                 }}
               >
-                <img
-                  src={src}
-                  alt={SLIDER_ALT_TEXTS[i]}
-                />
+                <img src={src} alt={SLIDER_ALT_TEXTS[i]} />
               </div>
             ))}
           </div>
@@ -953,7 +951,9 @@ export default function Home() {
           </button>
         </div>
         <p className="home-gallery-more">
-          <Link to="/fotos" className="home-btn-primary">Bekijk alle foto’s</Link>
+          <Link to="/fotos" className="home-btn-primary">
+            Bekijk alle foto’s
+          </Link>
         </p>
       </section>
 
@@ -1029,18 +1029,15 @@ export default function Home() {
               aria-labelledby="tab-huisje"
             >
               <TabColumn data={TAB_HUISJE_LEFT} />
-              <div className="home-tab-column">
-                <TabColumn data={TAB_HUISJE_RIGHT} />
-                <div>
-                  <h4>En nog meer!</h4>
-                  <p>
-                    Als huurder kun je gebruik maken van alle faciliteiten op de
-                    camping. Zoals de zwembaden, binnenspeeltuin, animatie,
-                    pumptrack en nog veel meer! Je gebruikt hiervoor de
-                    armbandjes die aanwezig zijn in het huisje.
-                  </p>
-                </div>
-              </div>
+              <TabColumn
+                data={[
+                  ...TAB_HUISJE_RIGHT,
+                  {
+                    title: "En nog meer!",
+                    text: "Als huurder kun je gebruik maken van alle faciliteiten op de camping. Zoals de zwembaden, binnenspeeltuin, animatie, pumptrack en nog veel meer! Je gebruikt hiervoor de armbandjes die aanwezig zijn in het huisje.",
+                  },
+                ]}
+              />
             </div>
           )}
           {activeTab === "park" && (
@@ -1109,7 +1106,9 @@ export default function Home() {
       <section
         className="home-cta"
         data-reveal
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg") }}
+        style={{
+          backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg"),
+        }}
       >
         <div className="home-cta-overlay" />
         <div className="home-cta-inner">

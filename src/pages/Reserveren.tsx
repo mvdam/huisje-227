@@ -151,11 +151,13 @@ export default function Reserveren() {
         </p>
         {season ? (
           <>
-            <label htmlFor="reserveren-seizoen">Seizoen</label>{" "}
-            <select id="reserveren-seizoen" value={displayedYear}
-              onChange={(event) => setSelectedYear(event.target.value)}>
-              {visibleYears.map((year) => <option key={year} value={year}>{year}</option>)}
-            </select>
+            <div className="reserveren-season-picker">
+              <label htmlFor="reserveren-seizoen">Seizoen</label>
+              <select id="reserveren-seizoen" value={displayedYear}
+                onChange={(event) => setSelectedYear(event.target.value)}>
+                {visibleYears.map((year) => <option key={year} value={year}>{year}</option>)}
+              </select>
+            </div>
             <h3 className="reserveren-calendar-year">Seizoen {displayedYear}</h3>
             <div className="reserveren-calendar">
               {visibleWeeksByYear[displayedYear].map((week, i) => {

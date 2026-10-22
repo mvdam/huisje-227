@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from "../config/site";
+import { publicAsset } from "../utils/publicAsset";
 import "./Footer.css";
 
 function Footer() {
@@ -9,7 +10,6 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <h3 className="footer-heading">Contact</h3>
-            <p>{SITE_NAME}</p>
             <p>Locatienr. 227</p>
             <p>Bongerdlaan 3</p>
             <p>1747 CA Tuitjenhorn</p>
@@ -43,6 +43,10 @@ function Footer() {
             </ul>
           </div>
 
+        </div>
+
+        <div className="footer-brand-row">
+          <img className="footer-brand" src={publicAsset("images/branding/logo.png")} alt={SITE_NAME} width="880" height="440" />
         </div>
 
         <div className="footer-bottom">

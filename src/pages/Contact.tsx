@@ -76,9 +76,10 @@ export default function Contact() {
                     type="tel"
                     id="contact-telefoon"
                     name="telefoon"
-                    placeholder="Uw telefoonnummer"
-                    required
+                    placeholder="Uw telefoonnummer (optioneel)"
+                    aria-describedby="contact-telefoon-hint"
                   />
+                  <small id="contact-telefoon-hint">Optioneel</small>
                 </div>
                 <div className="contact-form-field">
                   <label htmlFor="contact-email">E-mail</label>

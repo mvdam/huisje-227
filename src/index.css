@@ -59,7 +59,7 @@ body {
 
 /* Shared heading hierarchy: one scale, with accessible surface-specific colors. */
 :root {
-  --font-display: "DM Serif Display", Georgia, serif;
+  --font-heading: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --heading-color: var(--color-primary-dark);
   --heading-page-size: clamp(2.25rem, 5vw, 3.5rem);
@@ -72,6 +72,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
   color: var(--heading-color);
   margin: 0 0 1rem;
   text-shadow: none;
@@ -79,14 +80,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1, h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
 }
 h1 { font-size: var(--heading-page-size); }
 h2 { font-size: var(--heading-section-size); }
 h3, h4, h5, h6 {
-  font-family: var(--font-body);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -104,14 +103,12 @@ h4, h5, h6 { font-size: var(--heading-utility-size); }
 /* Matching badges preserve contrast and variation on colored/photo surfaces. */
 .home-tab-column h4, .tarieven-price-label {
   --heading-color: var(--heading-badge-text);
-  font-family: var(--font-body);
   font-size: var(--heading-utility-size);
   font-weight: 700;
   line-height: 1.4;
   margin: 0 0 0.75rem;
 }
-.home-tab-column h4 { margin-top: 1.5rem; }
-.home-tab-column h4:first-child { margin-top: 0; }
+.home-tab-column h4 { margin: 0; }
 .home-tab-category-heading { font: inherit; }
 
 .site-footer { --heading-color: var(--heading-badge-bg); }
@@ -144,6 +141,18 @@ button,
 a[class$="-btn-primary"] {
   min-height: 44px;
   box-sizing: border-box;
+}
+
+/* Use the same centered text box for native buttons and button-like links. */
+button,
+a[class$="-btn-primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  font-family: var(--font-body);
+  line-height: 1.25;
+  text-align: center;
 }
 
 ::selection {

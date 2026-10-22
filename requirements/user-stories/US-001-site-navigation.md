@@ -14,6 +14,8 @@
 
 ## Acceptance Criteria
 
+- The responsive header shows the approved mascot/chalet logo (option 2) as a home link with accessible name “Vakantie op de Bongerd”.
+
 - The navigation menu is visible on all pages
 - The menu contains links to: Home, Het huisje, Aankomst & Vertrek, Tarieven & Voorwaarden, Het Park, Contact, and Reserveren
 - All menu labels are in Dutch

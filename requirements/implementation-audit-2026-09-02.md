@@ -59,3 +59,7 @@ De in-app browser was in deze sessie niet beschikbaar. Responsive en toetsenbord
 ## Later scope change — 21 October 2026
 
 The newsletter feature, footer social links and template attribution were subsequently removed by product decision. Earlier newsletter and social-link findings above describe the historical audit state, not current requirements. See [current footer scope](08-footer.md).
+
+## Latere typografiewijziging — 22 oktober 2026
+
+Alle H1–H6-koppen gebruiken nu Poppins volgens de actuele [visuele requirements](10-visual-design.md); Inter blijft voor lopende tekst. De vermelding van DM Serif Display hierboven beschrijft de historische audit, niet de huidige implementatie.

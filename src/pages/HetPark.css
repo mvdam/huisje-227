@@ -182,7 +182,7 @@
 }
 
 .park-btn-primary {
-  display: inline-block;
+  display: inline-flex;
   padding: 0.9rem 2.5rem;
   background: var(--color-accent-action);
   color: var(--color-text-light);

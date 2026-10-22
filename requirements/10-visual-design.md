@@ -1,6 +1,6 @@
 # Feature Area: Visual Design (Buitenleven)
 
-The website uses the "Buitenleven" design system — a modern, light, muted-color aesthetic grounded in the natural world of a Noord-Holland holiday park. This document is the authoritative visual-design source. The design uses warm sand backgrounds, moss green primary color, clay accent for CTAs, DM Serif Display + Inter typography, and ultra-responsive fluid scaling.
+The website uses the "Buitenleven" design system — a modern, light, muted-color aesthetic grounded in the natural world of a Noord-Holland holiday park. This document is the authoritative visual-design source. The design uses warm sand backgrounds, moss green primary color, clay accent for CTAs, Poppins headings + Inter body typography, and ultra-responsive fluid scaling.
 
 ## User Stories
 
@@ -55,22 +55,22 @@ The website uses the "Buitenleven" design system — a modern, light, muted-colo
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | FR-VD-040 | The overall visual tone shall balance a relaxed, holiday-inspired atmosphere with a clean, modern design — avoiding overly playful or kitschy aesthetics | All pages |
 | FR-VD-041 | Photography shall be displayed prominently with generous spacing, soft rounded frames from the shared radius scale and subtle card-shadow depth | All pages |
-| FR-VD-042 | Typography shall use DM Serif Display for restrained display headings and Inter for body, navigation, forms and utility text | All pages |
+| FR-VD-042 | Typography shall use Poppins for all H1–H6 headings, including hero titles, card headings, badges and footer headings; Inter remains for body text, navigation and forms | All pages |
 | FR-VD-043 | Whitespace (padding and margin) shall be generous throughout the layout to create an open, airy feel that supports the holiday ambiance                  | All pages |
 
 ## Shared Heading System
 
 | ID | Requirement | Source |
 | --- | --- | --- |
-| FR-VD-044 | All pages shall use one shared heading hierarchy defined by CSS tokens in `src/index.css`: H1/H2 use DM Serif Display at weight 400; H3–H6 use Inter at weight 700. Sizes, line heights, default margins and colors shall be consistent by role and fluid on mobile, without per-page typography overrides or synthetic bold display text | All pages |
+| FR-VD-044 | All pages shall use one shared heading hierarchy defined by CSS tokens in `src/index.css`: All H1–H6 use the shared Poppins heading token: H1/H2 at weight 600, H3–H6 and heading badges at weight 700. Sizes, line heights, default margins and colors shall be consistent by role and fluid on mobile, without per-page typography overrides or synthetic bold display text | All pages |
 | FR-VD-045 | Standard headings shall use dark moss green. On photo/CTA backgrounds, display headings shall be white; footer headings shall be light green. Category badges and “Prijs per week” shall use bold dark-green text on the same light-green background; the pricing title shall never be white. All contexts shall retain WCAG AA contrast | All pages |
 
-The shared scale is: page title `clamp(2.25rem, 5vw, 3.5rem)`, section title `clamp(1.65rem, 3vw, 2.15rem)`, card title `clamp(1.1rem, 1.5vw, 1.3rem)` and utility/badge title `1.05rem`. Headings use 1rem bottom spacing, with contextual 0.75rem for badges and 0.5rem below image-card titles. Decorative category capitalization and competing heading shadows are removed. Context-specific color is inherited through `--heading-color`; pages retain layout and decoration, not their own heading font/color scales.
+The shared scale is: page title `clamp(2.25rem, 5vw, 3.5rem)`, section title `clamp(1.65rem, 3vw, 2.15rem)`, card title `clamp(1.1rem, 1.5vw, 1.3rem)` and utility/badge title `1.05rem`. Headings use 1rem bottom spacing, with contextual 0.75rem between a badge and its content and 0.5rem below image-card titles. Amenities sections use container gaps (2rem between categories, 0.75rem within categories) rather than first-child heading margins; stacked columns use the same gap. Amenities tabs have individual rounded borders and equal-width columns on mobile. Decorative category capitalization and competing heading shadows are removed. Context-specific color is inherited through `--heading-color`; pages retain layout and decoration, not their own heading font/color scales.
 
 ## Observations
 
 - The Buitenleven palette is property-specific and inspired by the natural setting; it is not a literal copy of the park website.
-- Historical references to `#fffaf0`, `#5c8200`, Poppins/Open Sans, fixed 15px radii and directional shadows are superseded by the tokens above.
+- Historical references to `#fffaf0`, `#5c8200`, Open Sans and the previous DM Serif Display/Inter heading mix, fixed 15px radii and directional shadows are superseded by the tokens above.
 - Color use remains subject to measured WCAG AA compliance; palette membership alone is not proof of sufficient contrast.
 
 ## Hero Photography
@@ -97,3 +97,19 @@ Photos shall depict the feature described by adjacent content, and gallery alter
 - Gallery descriptions distinguish the kitchen (7), bunk room (8), minigolf (23), aerial park view (26), indoor water play (27–28), outdoor swimming pond (29), evening show (30), theatre (31), indoor playground (32) and restaurant (33).
 - Booking calls to action use house, garden or terrace photos. The park call to action uses outdoor swimming pool `slider-16.jpeg`; the reservation page’s house-view call to action uses living room `slider-5.jpeg`.
 - Existing image files, including owner-edited photos, shall be preserved when changing placement. Decorative backgrounds retain their contrast overlays.
+
+## Approved Logo and Browser Identity
+
+The selected logo is **option 2: mascot + holiday home + “Vakantie op de Bongerd / Huisje 227”**, clarified by the owner on 22 October 2026. The earlier serif option 1 is not used on the live website.
+
+| ID | Requirement | Source |
+| --- | --- | --- |
+| FR-VD-050 | The shared header and footer shall use the approved mascot logo from `public/images/branding/logo.png`, retaining the name as accessible alt text. The header logo links home, scales without distortion and leaves room for navigation on phones | [Navigation](../src/components/Navigation.tsx), [Footer](../src/components/Footer.tsx) |
+| FR-VD-051 | All favicons, the Apple touch icon and manifest app icons shall use the matching mascot-head mark. Supply 16/32/48/64px ICO entries, PNG browser icons, a 180px Apple icon, 192/512px app icons and a separate maskable icon with safe padding; preserve correct base paths | [HTML](../index.html), [Manifest](../public/manifest.json) |
+| FR-VD-052 | Open Graph and social-card metadata shall use the approved logo on an opaque 1200×630px sand background, consistent across routes | [RouteMetadata](../src/components/RouteMetadata.tsx) |
+
+Approved artwork and the generated icon master are preserved in `design/branding`. Export scripts reproduce the public assets without changing the original artwork. The first logo concepts remain for reference only.
+
+## Button Text Alignment
+
+Native buttons and button-like links shall share centered inline-flex alignment and a consistent 1.25 line height for action text, with symmetric vertical padding. Text stays vertically centered when a minimum touch height adds space. Multi-line calendar buttons keep their date and status stacked, while the menu toggle retains its stacked icon bars. Mobile full-width actions use the same alignment.

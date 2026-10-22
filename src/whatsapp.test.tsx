@@ -133,3 +133,16 @@ test("available dates with no calculable price cannot be submitted", () => {
   expect(window.open).not.toHaveBeenCalled();
   expect(screen.getByRole("alert")).toHaveTextContent("huurprijs");
 });
+
+test("contact can be submitted without a phone number and omits the empty message line", () => {
+  render(<MemoryRouter><Contact /></MemoryRouter>);
+  change("Naam", "Zoë");
+  change("E-mail", "zoe@example.com");
+  change("Bericht", "Is het huisje beschikbaar?");
+  expect(screen.getByLabelText("Telefoon")).not.toBeRequired();
+  expect(screen.getByLabelText("Telefoon")).toHaveAccessibleDescription("Optioneel");
+  fireEvent.click(screen.getByRole("button", { name: "Verstuur via WhatsApp" }));
+  const message = openedMessage();
+  expect(message).toContain("Is het huisje beschikbaar?");
+  expect(message).not.toContain("Telefoon:");
+});

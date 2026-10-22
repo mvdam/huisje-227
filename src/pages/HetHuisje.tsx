@@ -214,6 +214,9 @@ export default function HetHuisje() {
               volledig uitgeruste keuken, een comfortabele woonkamer en een
               heerlijke tuin met loungehoek en BBQ.
             </p>
+            <Link to="/fotos/" className="huisje-btn-primary">
+              Bekijk alle foto’s
+            </Link>
           </div>
           <div className="huisje-intro-image">
             <OptimizedImage

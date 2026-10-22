@@ -28,3 +28,7 @@
 ## Status
 
 - [x] Implemented — 8 April 2026
+
+## Fotopagina
+
+De introductie bevat de zichtbare link “Bekijk alle foto’s” naar `/fotos/`, in de gedeelde knopstijl. Zie [US-020](user-stories/US-020-house-details.md) en [US-107](user-stories/US-107-fotos-pagina.md).

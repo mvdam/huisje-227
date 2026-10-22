@@ -28,6 +28,8 @@
 
 - The house-page availability form passes arrival, departure and all guest counts to `/reserveren`; unlike the homepage, its current arrival minimum is today. The homepage-specific first-available-period rule is described in US-110.
 
+- The introduction includes a visible “Bekijk alle foto’s” link to `/fotos/`, using the shared button style.
+
 ## Related Requirements
 
 - [FR-050](../03-het-huisje.md) — Hero section and breadcrumb

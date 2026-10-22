@@ -12,8 +12,9 @@
 | FR-PRICE-002 | The rates page shall display school-holiday high-season and off-peak weekly rates from the central configuration. The reservation form shall show only the selected stay’s total and night count, without explaining seasonal pricing or percentages; before a complete valid selection it shall display no price summary | [US-104](user-stories/US-104-central-pricing.md) |
 | FR-PRICE-003 | A valid arrival/departure selection within verified holiday-calendar coverage shall display the total rental price and night count, updating for calendar clicks and manual edits; incomplete, invalid or non-increasing ranges shall not display a total | [US-104](user-stories/US-104-central-pricing.md) |
 | FR-PRICE-004 | The rental total shall sum the applicable nightly rates: full weekly rate ÷ 7 during the combined Dutch school holidays and 75% of that rate outside it, rounded once to cents and unaffected by daylight-saving transitions | [US-104](user-stories/US-104-central-pricing.md) |
-| FR-PRICE-005 | Prices shall use Dutch euro formatting and clearly state that the refundable deposit and optional cleaning are separate; availability feedback shall remain visible independently | [US-104](user-stories/US-104-central-pricing.md) |
+| FR-PRICE-005 | Prices shall use Dutch euro formatting and clearly state that the refundable deposit is excluded; optional cleaning is included only when selected; availability feedback shall remain visible independently | [US-104](user-stories/US-104-central-pricing.md) |
 | FR-PRICE-006 | Full-price school holidays shall cover Christmas, spring, May, summer and autumn, combining Noord, Midden and Zuid using published government dates (including spring/autumn advisory dates). Optional school-specific May extensions and standalone public holidays are excluded. The JSON end is exclusive; overlapping holiday periods count each night once. Outside verified calendar coverage, show a contact message instead of guessing a total | [US-104](user-stories/US-104-central-pricing.md) |
+| FR-PRICE-007 | The booking form shall offer an unchecked optional final-cleaning checkbox. Selecting it adds the centrally configured `finalCleaningFee` (EUR 50) exactly once per stay to the displayed and WhatsApp totals; deselecting removes it. The choice and included fee shall be explicit in WhatsApp, and invalid/incomplete dates shall still show no total | [US-104](user-stories/US-104-central-pricing.md) |
 
 ## Sources
 
@@ -21,7 +22,7 @@
 
 ## Traceability
 
-FR-PRICE-001–006 → [US-104](user-stories/US-104-central-pricing.md).
+FR-PRICE-001–007 → [US-104](user-stories/US-104-central-pricing.md).
 
 ## Calendar coverage
 

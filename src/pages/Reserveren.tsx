@@ -5,6 +5,8 @@ import {
   RESERVATIONS_BY_YEAR,
   RESERVATION_YEARS,
   getDefaultReservationYear,
+  getReservationWeeks,
+  toDateInputValue,
   ReservationSeason,
   getAvailabilityStatus,
   parseLocalDate,
@@ -13,7 +15,7 @@ import WhatsAppHandoff from "../components/WhatsAppHandoff";
 import { bookingMessage, whatsappUrl, openWhatsApp } from "../utils/whatsapp";
 import { publicAssetUrl } from "../utils/publicAsset";
 import "./Reserveren.css";
-import { formatPrice, getStayPrice } from "../data/pricing";
+import { formatPrice, getStayPrice, FINAL_CLEANING_FEE } from "../data/pricing";
 
 const MONTH_ABBR = [
   "jan",
@@ -30,22 +32,12 @@ const MONTH_ABBR = [
   "dec",
 ];
 
-function getWeeks(season: ReservationSeason): { start: Date; end: Date }[] {
-  const weeks: { start: Date; end: Date }[] = [];
-  let current = parseLocalDate(season.seasonStart);
-  while (current.getDay() !== 6) current.setDate(current.getDate() + 1);
-  const endDate = parseLocalDate(season.seasonEnd);
-  while (current < endDate) {
-    let weekEnd = new Date(current);
-    weekEnd.setDate(weekEnd.getDate() + 7);
-    if (weekEnd > endDate) weekEnd = new Date(endDate);
-    weeks.push({ start: new Date(current), end: weekEnd });
-    current = weekEnd;
-  }
-  return weeks;
-}
 
-function isWeekBooked(season: ReservationSeason, weekStart: Date, weekEnd: Date): boolean {
+function isWeekBooked(
+  season: ReservationSeason,
+  weekStart: Date,
+  weekEnd: Date,
+): boolean {
   return season.reservedPeriods.some((period) => {
     const ps = parseLocalDate(period.start);
     const pe = parseLocalDate(period.end);
@@ -59,9 +51,6 @@ function isWeekPast(weekEnd: Date): boolean {
   return weekEnd <= today;
 }
 
-function toDateInputValue(date: Date): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
 
 function formatDate(d: Date): string {
   return `${d.getDate()} ${MONTH_ABBR[d.getMonth()]}`;
@@ -76,12 +65,15 @@ export default function Reserveren() {
   );
   const [kinderen, setKinderen] = useState(searchParams.get("kinderen") || "0");
   const [baby, setBaby] = useState(searchParams.get("baby") || "0");
+  const [finalCleaning, setFinalCleaning] = useState(false);
   const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState("");
   const visibleWeeksByYear = Object.fromEntries(
     RESERVATION_YEARS.map((year) => [
       year,
-      getWeeks(RESERVATIONS_BY_YEAR[year]).filter((week) => !isWeekPast(week.end)),
+      getReservationWeeks(RESERVATIONS_BY_YEAR[year]).filter(
+        (week) => !isWeekPast(week.end),
+      ),
     ]),
   );
   const visibleYears = RESERVATION_YEARS.filter(
@@ -91,9 +83,10 @@ export default function Reserveren() {
     getDefaultReservationYear(searchParams.get("aankomst") || "", visibleYears),
   );
   const displayedYear = visibleYears.includes(selectedYear)
-    ? selectedYear : getDefaultReservationYear("", visibleYears);
+    ? selectedYear
+    : getDefaultReservationYear("", visibleYears);
   const season = RESERVATIONS_BY_YEAR[displayedYear];
-  const stayPrice = getStayPrice(aankomst, vertrek);
+  const stayPrice = getStayPrice(aankomst, vertrek, finalCleaning);
   const availabilityStatus = getAvailabilityStatus(aankomst, vertrek);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -105,10 +98,14 @@ export default function Reserveren() {
       return;
     }
     if (availabilityStatus !== "available" || !stayPrice) {
-      setSubmitError("Deze periode kan niet worden aangevraagd. Kies beschikbare datums met een huurprijs, of neem contact met ons op.");
+      setSubmitError(
+        "Deze periode kan niet worden aangevraagd. Kies beschikbare datums met een huurprijs, of neem contact met ons op.",
+      );
       return;
     }
-    const url = whatsappUrl(bookingMessage(new FormData(e.currentTarget), stayPrice));
+    const url = whatsappUrl(
+      bookingMessage(new FormData(e.currentTarget), stayPrice),
+    );
     setPreparedUrl(url);
     openWhatsApp(url);
   };
@@ -118,7 +115,9 @@ export default function Reserveren() {
       {/* Hero */}
       <section
         className="reserveren-hero"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg") }}
+        style={{
+          backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg"),
+        }}
       >
         <div className="reserveren-hero-overlay" />
         <div className="reserveren-hero-content">
@@ -146,19 +145,28 @@ export default function Reserveren() {
       <section className="reserveren-availability">
         <h2>Beschikbaarheid</h2>
         <p className="reserveren-availability-intro">
-          Klik op een beschikbare periode om aankomst en vertrek automatisch
-          in te vullen. Je kunt de datums daarna aanpassen in het formulier.
+          Klik op een beschikbare periode om aankomst en vertrek automatisch in
+          te vullen. Je kunt de datums daarna aanpassen in het formulier.
         </p>
         {season ? (
           <>
             <div className="reserveren-season-picker">
               <label htmlFor="reserveren-seizoen">Seizoen</label>
-              <select id="reserveren-seizoen" value={displayedYear}
-                onChange={(event) => setSelectedYear(event.target.value)}>
-                {visibleYears.map((year) => <option key={year} value={year}>{year}</option>)}
+              <select
+                id="reserveren-seizoen"
+                value={displayedYear}
+                onChange={(event) => setSelectedYear(event.target.value)}
+              >
+                {visibleYears.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
               </select>
             </div>
-            <h3 className="reserveren-calendar-year">Seizoen {displayedYear}</h3>
+            <h3 className="reserveren-calendar-year">
+              Seizoen {displayedYear}
+            </h3>
             <div className="reserveren-calendar">
               {visibleWeeksByYear[displayedYear].map((week, i) => {
                 const booked = isWeekBooked(season, week.start, week.end);
@@ -181,7 +189,11 @@ export default function Reserveren() {
                   >
                     {formatDate(week.start)} – {formatDate(week.end)}
                     <span className="week-block-label">
-                      {booked ? "bezet" : selected ? "geselecteerd" : "Kies deze periode"}
+                      {booked
+                        ? "bezet"
+                        : selected
+                          ? "geselecteerd"
+                          : "Kies deze periode"}
                     </span>
                   </button>
                 );
@@ -189,7 +201,10 @@ export default function Reserveren() {
             </div>
           </>
         ) : (
-          <p>Er zijn geen toekomstige periodes gepubliceerd. Neem contact met ons op.</p>
+          <p>
+            Er zijn geen toekomstige periodes gepubliceerd. Neem contact met ons
+            op.
+          </p>
         )}
       </section>
 
@@ -198,156 +213,191 @@ export default function Reserveren() {
         <div className="reserveren-grid">
           <div className="reserveren-form">
             <h2>Boek ons huisje</h2>
-            <p>Aankomst op zaterdag na 12:00. Vertrek op zaterdag voor 10:00.</p>
+            <p>
+              Aankomst op zaterdag na 12:00. Vertrek op zaterdag voor 10:00.
+            </p>
             <p className="reserveren-notice">
               WhatsApp opent met je aanvraag aan Martin. Controleer je bericht
-              en druk in WhatsApp op Verzenden. Je boeking is definitief na onze bevestiging.
+              en druk in WhatsApp op Verzenden. Je boeking is pas definitief na
+              onze bevestiging.
             </p>
-            <form aria-label="Reserveringsformulier" onSubmit={handleSubmit}
-              onChange={() => { setPreparedUrl(null); setSubmitError(""); }}>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-naam">Naam</label>
-                  <input
-                    type="text"
-                    id="reserveren-naam"
-                    name="naam"
-                    placeholder="Uw naam"
-                    required
-                  />
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-telefoon">Telefoon</label>
-                  <input
-                    type="tel"
-                    id="reserveren-telefoon"
-                    name="telefoon"
-                    placeholder="Uw telefoonnummer"
-                    required
-                  />
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-email">E-mail</label>
-                  <input
-                    type="email"
-                    id="reserveren-email"
-                    name="email"
-                    placeholder="Uw e-mailadres"
-                    required
-                  />
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-aankomst">Aankomst</label>
-                  <input
-                    type="date"
-                    id="reserveren-aankomst"
-                    name="aankomst"
-                    required
-                    min={new Date().toISOString().split("T")[0]}
-                    value={aankomst}
-                    onChange={(e) => setAankomst(e.target.value)}
-                  />
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-vertrek">Vertrek</label>
-                  <input
-                    type="date"
-                    id="reserveren-vertrek"
-                    name="vertrek"
-                    required
-                    min={aankomst || new Date().toISOString().split("T")[0]}
-                    value={vertrek}
-                    onChange={(e) => setVertrek(e.target.value)}
-                  />
-                </div>
-                {aankomst &&
-                  vertrek &&
-                  (availabilityStatus === "booked" ? (
-                    <p className="reserveren-conflict" role="alert">
-                      ⚠️ Helaas, de gekozen periode overlapt met een bestaande
-                      reservering.
-                    </p>
-                  ) : availabilityStatus === "available" ? (
-                    <p className="reserveren-available" role="status">
-                      ✓ De gekozen periode is beschikbaar!
-                    </p>
-                  ) : availabilityStatus === "invalid" ? (
-                    <p className="reserveren-conflict" role="alert">
-                      De vertrekdatum moet na de aankomstdatum liggen.
-                    </p>
-                  ) : (
-                    <p className="reserveren-unknown" role="status">
-                      Voor deze periode is nog geen beschikbaarheid gepubliceerd.
-                      Neem contact met ons op voor een controle.
-                    </p>
-                  ))}
-                {(stayPrice || (aankomst && vertrek && availabilityStatus !== "invalid")) && (
-                <div className="reserveren-price-summary" aria-live="polite" aria-atomic="true">
+            <form
+              aria-label="Reserveringsformulier"
+              onSubmit={handleSubmit}
+              onChange={() => {
+                setPreparedUrl(null);
+                setSubmitError("");
+              }}
+            >
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-naam">Naam</label>
+                <input
+                  type="text"
+                  id="reserveren-naam"
+                  name="naam"
+                  placeholder="Uw naam"
+                  required
+                />
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-telefoon">Telefoon</label>
+                <input
+                  type="tel"
+                  id="reserveren-telefoon"
+                  name="telefoon"
+                  placeholder="Uw telefoonnummer"
+                  required
+                />
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-email">E-mail</label>
+                <input
+                  type="email"
+                  id="reserveren-email"
+                  name="email"
+                  placeholder="Uw e-mailadres"
+                  required
+                />
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-aankomst">Aankomst</label>
+                <input
+                  type="date"
+                  id="reserveren-aankomst"
+                  name="aankomst"
+                  required
+                  min={new Date().toISOString().split("T")[0]}
+                  value={aankomst}
+                  onChange={(e) => setAankomst(e.target.value)}
+                />
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-vertrek">Vertrek</label>
+                <input
+                  type="date"
+                  id="reserveren-vertrek"
+                  name="vertrek"
+                  required
+                  min={aankomst || new Date().toISOString().split("T")[0]}
+                  value={vertrek}
+                  onChange={(e) => setVertrek(e.target.value)}
+                />
+              </div>
+              {aankomst &&
+                vertrek &&
+                (availabilityStatus === "booked" ? (
+                  <p className="reserveren-conflict" role="alert">
+                    ⚠️ Helaas, de gekozen periode overlapt met een bestaande
+                    reservering.
+                  </p>
+                ) : availabilityStatus === "available" ? (
+                  <p className="reserveren-available" role="status">
+                    ✓ De gekozen periode is beschikbaar!
+                  </p>
+                ) : availabilityStatus === "invalid" ? (
+                  <p className="reserveren-conflict" role="alert">
+                    De vertrekdatum moet na de aankomstdatum liggen.
+                  </p>
+                ) : (
+                  <p className="reserveren-unknown" role="status">
+                    Voor deze periode is nog geen beschikbaarheid gepubliceerd.
+                    Neem contact met ons op voor een controle.
+                  </p>
+                ))}
+              <label className="reserveren-cleaning-option">
+                <input
+                  type="checkbox"
+                  name="eindschoonmaak"
+                  checked={finalCleaning}
+                  onChange={(event) => setFinalCleaning(event.target.checked)}
+                />
+                <span>Optionele eindschoonmaak (+{formatPrice(FINAL_CLEANING_FEE)})</span>
+              </label>
+              {(stayPrice ||
+                (aankomst && vertrek && availabilityStatus !== "invalid")) && (
+                <div
+                  className="reserveren-price-summary"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
                   {stayPrice && (
                     <>
                       <p className="reserveren-price-total">
                         Totale huurprijs: {formatPrice(stayPrice.total)}
                       </p>
-                      <p>{stayPrice.nights} {stayPrice.nights === 1 ? "nacht" : "nachten"}</p>
-                      <p>Exclusief €300 terugbetaalbare borg en eventuele eindschoonmaak (€50).</p>
+                      <p>
+                        {stayPrice.nights}{" "}
+                        {stayPrice.nights === 1 ? "nacht" : "nachten"}
+                      </p>
+                      <p>
+                        {finalCleaning && <>Inclusief eindschoonmaak ({formatPrice(FINAL_CLEANING_FEE)}). </>}
+                        Exclusief €300 terugbetaalbare borg.
+                      </p>
                     </>
                   )}
-                  {aankomst && vertrek && !stayPrice && availabilityStatus !== "invalid" && (
-                    <p>Voor dit jaar is nog geen huurprijs beschikbaar. Neem contact met ons op.</p>
-                  )}
+                  {aankomst &&
+                    vertrek &&
+                    !stayPrice &&
+                    availabilityStatus !== "invalid" && (
+                      <p>
+                        Voor dit jaar is nog geen huurprijs beschikbaar. Neem
+                        contact met ons op.
+                      </p>
+                    )}
                 </div>
-                )}
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-volwassenen">Volwassenen</label>
-                  <select
-                    id="reserveren-volwassenen"
-                    name="volwassenen"
-                    required
-                    value={volwassenen}
-                    onChange={(e) => setVolwassenen(e.target.value)}
-                  >
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                  </select>
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-kinderen">Kinderen</label>
-                  <select
-                    id="reserveren-kinderen"
-                    name="kinderen"
-                    required
-                    value={kinderen}
-                    onChange={(e) => setKinderen(e.target.value)}
-                  >
-                    <option value="0">0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                  </select>
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-baby">Baby</label>
-                  <select
-                    id="reserveren-baby"
-                    name="baby"
-                    required
-                    value={baby}
-                    onChange={(e) => setBaby(e.target.value)}
-                  >
-                    <option value="0">0</option>
-                    <option value="1">1</option>
-                  </select>
-                </div>
-                <div className="reserveren-form-field">
-                  <label htmlFor="reserveren-opmerkingen">Opmerkingen</label>
-                  <textarea
-                    id="reserveren-opmerkingen"
-                    name="opmerkingen"
-                    placeholder="Eventuele opmerkingen of vragen"
-                    rows={4}
-                  />
-                </div>
-                <button type="submit" className="reserveren-btn-primary">
-                  Aanvragen via WhatsApp
-                </button>
+              )}
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-volwassenen">Volwassenen</label>
+                <select
+                  id="reserveren-volwassenen"
+                  name="volwassenen"
+                  required
+                  value={volwassenen}
+                  onChange={(e) => setVolwassenen(e.target.value)}
+                >
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-kinderen">Kinderen</label>
+                <select
+                  id="reserveren-kinderen"
+                  name="kinderen"
+                  required
+                  value={kinderen}
+                  onChange={(e) => setKinderen(e.target.value)}
+                >
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-baby">Baby</label>
+                <select
+                  id="reserveren-baby"
+                  name="baby"
+                  required
+                  value={baby}
+                  onChange={(e) => setBaby(e.target.value)}
+                >
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div className="reserveren-form-field">
+                <label htmlFor="reserveren-opmerkingen">Opmerkingen</label>
+                <textarea
+                  id="reserveren-opmerkingen"
+                  name="opmerkingen"
+                  placeholder="Eventuele opmerkingen of vragen"
+                  rows={4}
+                />
+              </div>
+              <button type="submit" className="reserveren-btn-primary">
+                Aanvragen via WhatsApp
+              </button>
             </form>
             {submitError && <p role="alert">{submitError}</p>}
             {preparedUrl && <WhatsAppHandoff url={preparedUrl} />}
@@ -376,8 +426,7 @@ export default function Reserveren() {
                 Martin: <a href="tel:0031651190382">0651190382</a>
               </li>
               <li>
-                E-mail:{" "}
-                <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+                E-mail: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
               </li>
             </ul>
           </div>
@@ -387,7 +436,9 @@ export default function Reserveren() {
       {/* CTA */}
       <section
         className="reserveren-cta"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-5.jpeg") }}
+        style={{
+          backgroundImage: publicAssetUrl("images/slider/slider-5.jpeg"),
+        }}
       >
         <div className="reserveren-cta-overlay" />
         <div className="reserveren-cta-inner">

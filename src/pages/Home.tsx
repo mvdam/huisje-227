@@ -1,3 +1,4 @@
+import { getFirstAvailablePeriod, parseLocalDate, toDateInputValue } from "../data/reservations";
 import { SLIDER_ALT_TEXTS } from "../data/photos";
 import {
   useState,
@@ -566,8 +567,14 @@ const TABS = [
 
 export default function Home() {
   const navigate = useNavigate();
+  const firstAvailablePeriod = getFirstAvailablePeriod();
   const [aankomst, setAankomst] = useState("");
   const [vertrek, setVertrek] = useState("");
+  const minimumDeparture = aankomst ? (() => {
+    const nextDay = parseLocalDate(aankomst);
+    nextDay.setDate(nextDay.getDate() + 1);
+    return toDateInputValue(nextDay);
+  })() : firstAvailablePeriod?.start;
   const [volwassenen, setVolwassenen] = useState("2");
   const [kinderen, setKinderen] = useState("0");
   const [baby, setBaby] = useState("0");
@@ -589,6 +596,7 @@ export default function Home() {
 
   const handleAvailability = (e: FormEvent) => {
     e.preventDefault();
+    if (!firstAvailablePeriod) return;
     const params = new URLSearchParams({
       aankomst,
       vertrek,
@@ -714,6 +722,7 @@ export default function Home() {
 
       {/* 2. Availability */}
       <section className="home-availability" id="next">
+        {!firstAvailablePeriod && <p>Er zijn momenteel geen beschikbare periodes bekend.</p>}
         <form className="home-availability-form" onSubmit={handleAvailability}>
           <div className="home-availability-field">
             <label htmlFor="aankomst">Aankomst</label>
@@ -721,8 +730,13 @@ export default function Home() {
               type="date"
               id="aankomst"
               value={aankomst}
-              onChange={(e) => setAankomst(e.target.value)}
-              min={new Date().toISOString().split("T")[0]}
+              onChange={(e) => {
+                const arrival = e.target.value;
+                setAankomst(arrival);
+                if (arrival && vertrek && vertrek <= arrival) setVertrek("");
+              }}
+              min={firstAvailablePeriod?.start}
+              disabled={!firstAvailablePeriod}
               required
             />
           </div>
@@ -733,7 +747,8 @@ export default function Home() {
               id="vertrek"
               value={vertrek}
               onChange={(e) => setVertrek(e.target.value)}
-              min={aankomst || new Date().toISOString().split("T")[0]}
+              min={minimumDeparture}
+              disabled={!firstAvailablePeriod}
               required
             />
           </div>
@@ -771,7 +786,7 @@ export default function Home() {
               <option value="1">1</option>
             </select>
           </div>
-          <button type="submit" className="home-availability-btn">
+          <button type="submit" className="home-availability-btn" disabled={!firstAvailablePeriod}>
             Bekijk beschikbaarheid
           </button>
         </form>

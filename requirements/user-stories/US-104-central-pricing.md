@@ -9,6 +9,7 @@ implements_fr:
   - "FR-PRICE-004"
   - "FR-PRICE-005"
   - "FR-PRICE-006"
+  - "FR-PRICE-007"
 focus_track: "quality"
 ---
 
@@ -26,9 +27,9 @@ focus_track: "quality"
 - Dates outside verified holiday-calendar coverage suppress the total and show a contact message.
 - Calendar night calculations remain correct across daylight-saving changes.
 - Incomplete, invalid, same-day or reversed selections have no total.
-- Dutch currency formatting is used; the deposit and optional cleaning are explicitly excluded from the rental total.
+- Dutch currency formatting is used; the refundable deposit is excluded. Optional final cleaning is unchecked by default and adds €50 once per stay when selected; deselecting removes the fee. The live total and WhatsApp message reflect the current choice, including after date changes.
 - Showing a rental price does not replace booking-conflict or unknown-availability feedback.
 
 ## Related Requirements
 
-[FR-PRICE-001–006](../16-central-pricing.md)
+[FR-PRICE-001–007](../16-central-pricing.md)

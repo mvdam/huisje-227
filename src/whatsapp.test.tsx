@@ -78,7 +78,7 @@ test("booking includes current form values, seasonal price and conditions withou
   change("Aankomst", "2027-09-11"); change("Vertrek", "2027-09-18");
   fireEvent.click(screen.getByRole("button", { name: "Aanvragen via WhatsApp" }));
   const message = openedMessage();
-  for (const text of ["Reserveringsaanvraag vakantiehuis 227", "Naam: Zoë & René", "Telefoon: 0612345678", "E-mail: zoe@example.com", "Aankomst: 2027-09-11", "Vertrek: 2027-09-18", "Volwassenen: 1", "Kinderen: 2", "Baby’s: 1", "Aantal nachten: 7", "1.125", "€300", "€50", "Graag een bedje & informatie.\nDank je!"]) {
+  for (const text of ["Reserveringsaanvraag vakantiehuis 227", "Naam: Zoë & René", "Telefoon: 0612345678", "E-mail: zoe@example.com", "Aankomst: 2027-09-11", "Vertrek: 2027-09-18", "Volwassenen: 1", "Kinderen: 2", "Baby’s: 1", "Aantal nachten: 7", "1.125", "€300", "Eindschoonmaak: Nee", "Graag een bedje & informatie.\nDank je!"]) {
     expect(message).toContain(text);
   }
   expect(message).not.toContain("2027-07-17");
@@ -145,4 +145,27 @@ test("contact can be submitted without a phone number and omits the empty messag
   const message = openedMessage();
   expect(message).toContain("Is het huisje beschikbaar?");
   expect(message).not.toContain("Telefoon:");
+});
+
+
+test("optional cleaning updates the displayed total and WhatsApp message exactly once", () => {
+  renderBooking();
+  const cleaning = screen.getByRole("checkbox", { name: /Optionele eindschoonmaak/ });
+  expect(cleaning).not.toBeChecked();
+  expect(screen.getByText(/Totale huurprijs:/)).toHaveTextContent("1.500");
+  fireEvent.click(cleaning);
+  expect(screen.getByText(/Totale huurprijs:/)).toHaveTextContent("1.550");
+  expect(screen.getByText(/Inclusief eindschoonmaak/)).toBeInTheDocument();
+  fireEvent.click(cleaning);
+  expect(screen.getByText(/Totale huurprijs:/)).toHaveTextContent("1.500");
+  fireEvent.click(cleaning);
+  change("Aankomst", "2027-09-11");
+  change("Vertrek", "2027-09-25");
+  expect(screen.getByText(/Totale huurprijs:/)).toHaveTextContent("2.300");
+  fireEvent.click(screen.getByRole("button", { name: "Aanvragen via WhatsApp" }));
+  const message = openedMessage();
+  expect(message).toContain("Eindschoonmaak: Ja");
+  expect(message).toContain("inbegrepen");
+  expect(message).toContain("2.300");
+  expect(message).not.toContain("eventuele eindschoonmaak");
 });

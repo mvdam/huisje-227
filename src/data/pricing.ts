@@ -1,6 +1,7 @@
 import pricing from "../../website-content/pricing.json";
 import { isValidDate } from "./reservations";
 
+export const FINAL_CLEANING_FEE = pricing.finalCleaningFee;
 export const WEEKLY_RATE = pricing.weeklyRate;
 export const OFF_PEAK_WEEKLY_RATE = WEEKLY_RATE * pricing.offPeakMultiplier;
 // Merge touching/overlapping holiday ranges so a night is never counted twice.
@@ -23,7 +24,7 @@ export function formatPrice(amount: number): string {
   }).format(amount);
 }
 
-export function getStayPrice(start: string, end: string): {
+export function getStayPrice(start: string, end: string, finalCleaning = false): {
   nights: number;
   total: number;
 } | null {
@@ -40,5 +41,5 @@ export function getStayPrice(start: string, end: string): {
   ) / 86_400_000, 0);
   const total = (holidayNights * WEEKLY_RATE
     + (nights - holidayNights) * OFF_PEAK_WEEKLY_RATE) / 7;
-  return { nights, total: Math.round(total * 100) / 100 };
+  return { nights, total: Math.round(total * 100) / 100 + (finalCleaning ? FINAL_CLEANING_FEE : 0) };
 }

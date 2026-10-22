@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { getAvailabilityStatus } from "./reservations";
+import { getAvailabilityStatus, getFirstAvailablePeriod } from "./reservations";
+import Home from "../pages/Home";
 import Reserveren from "../pages/Reserveren";
 
 // A newly configured year must work without changes to the calendar or checker.
@@ -114,4 +115,56 @@ test("when all seasons expire the year selector is replaced by an empty message"
   expect(container.querySelectorAll(".week-block")).toHaveLength(0);
   expect(screen.getByText(/Er zijn geen toekomstige periodes gepubliceerd/)).toBeInTheDocument();
   expect(screen.getByLabelText("Aankomst")).toBeInTheDocument();
+});
+
+
+test("earliest available arrival skips reserved weeks, past starts and expired years", () => {
+  expect(getFirstAvailablePeriod(new Date(2028, 6, 8))).toEqual({
+    start: "2028-07-15", end: "2028-07-22",
+  });
+  expect(getFirstAvailablePeriod(new Date(2028, 6, 16))).toEqual({
+    start: "2028-07-22", end: "2028-07-29",
+  });
+  expect(getFirstAvailablePeriod(new Date(2029, 0, 1))).toEqual({
+    start: "2030-06-01", end: "2030-06-08",
+  });
+  expect(getFirstAvailablePeriod(new Date(2031, 0, 1))).toBeUndefined();
+});
+
+test("homepage date minima follow the first available calendar period", () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(2028, 6, 8));
+  render(<MemoryRouter><Home /></MemoryRouter>);
+  expect(screen.getByLabelText("Aankomst")).toHaveAttribute("min", "2028-07-15");
+  expect(screen.getByLabelText("Vertrek")).toHaveAttribute("min", "2028-07-15");
+  fireEvent.change(screen.getByLabelText("Aankomst"), { target: { value: "2028-08-05" } });
+  expect(screen.getByLabelText("Vertrek")).toHaveAttribute("min", "2028-08-06");
+});
+
+test("homepage cannot check dates when all published seasons have expired", () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(2031, 0, 1));
+  render(<MemoryRouter><Home /></MemoryRouter>);
+  expect(screen.getByLabelText("Aankomst")).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Bekijk beschikbaarheid" })).toBeDisabled();
+  expect(screen.getByText("Er zijn momenteel geen beschikbare periodes bekend.")).toBeInTheDocument();
+});
+
+
+test("changing homepage arrival clears invalid checkout and retains a later checkout", () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(2028, 6, 8));
+  render(<MemoryRouter><Home /></MemoryRouter>);
+  const arrival = screen.getByLabelText("Aankomst");
+  const departure = screen.getByLabelText("Vertrek");
+  fireEvent.change(departure, { target: { value: "2028-08-12" } });
+  fireEvent.change(arrival, { target: { value: "2028-08-05" } });
+  expect(departure).toHaveValue("2028-08-12");
+  fireEvent.change(arrival, { target: { value: "2028-08-12" } });
+  expect(departure).toHaveValue("");
+  expect(departure).toHaveAttribute("min", "2028-08-13");
+  fireEvent.change(arrival, { target: { value: "2028-12-31" } });
+  expect(departure).toHaveAttribute("min", "2029-01-01");
+  fireEvent.change(arrival, { target: { value: "" } });
+  expect(departure).toHaveAttribute("min", "2028-07-15");
 });

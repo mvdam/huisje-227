@@ -71,3 +71,37 @@ export function isValidDate(value: string): boolean {
     && date.getMonth() + 1 === Number(value.slice(5, 7))
     && date.getDate() === Number(value.slice(8, 10));
 }
+
+export function getReservationWeeks(season: ReservationSeason): { start: Date; end: Date }[] {
+  const weeks: { start: Date; end: Date }[] = [];
+  let current = parseLocalDate(season.seasonStart);
+  while (current.getDay() !== 6) current.setDate(current.getDate() + 1);
+  const endDate = parseLocalDate(season.seasonEnd);
+  while (current < endDate) {
+    let weekEnd = new Date(current);
+    weekEnd.setDate(weekEnd.getDate() + 7);
+    if (weekEnd > endDate) weekEnd = new Date(endDate);
+    weeks.push({ start: new Date(current), end: weekEnd });
+    current = weekEnd;
+  }
+  return weeks;
+}
+
+export function toDateInputValue(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+/** Earliest future arrival in a published, unreserved calendar period. */
+export function getFirstAvailablePeriod(now = new Date()): ReservationPeriod | undefined {
+  const today = new Date(now);
+  today.setHours(0, 0, 0, 0);
+  for (const year of RESERVATION_YEARS) {
+    for (const week of getReservationWeeks(RESERVATIONS_BY_YEAR[year])) {
+      if (week.start < today) continue;
+      const start = toDateInputValue(week.start);
+      const end = toDateInputValue(week.end);
+      if (getAvailabilityStatus(start, end) === "available") return { start, end };
+    }
+  }
+  return undefined;
+}

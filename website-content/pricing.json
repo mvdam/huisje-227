@@ -1,5 +1,6 @@
 {
   "weeklyRate": 1500,
+  "finalCleaningFee": 50,
   "currency": "EUR",
   "offPeakMultiplier": 0.75,
   "holidayCalendar": {

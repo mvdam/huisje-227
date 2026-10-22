@@ -32,7 +32,7 @@ The reservation page shall state that arrival is on Saturday after 12:00 and dep
 
 - [FR-RES-009](15-central-reservation-data.md): available periods are visibly clickable, keyboard-accessible buttons that fill both arrival and departure dates and indicate selection. Booked periods remain visible but disabled.
 - [FR-RES-010](15-central-reservation-data.md): periods ending on or before today in local time are hidden. Years with no remaining periods are omitted; if none remain, show an empty message instead of a selector or calendar.
-- [FR-PRICE-001–006](16-central-pricing.md): central seasonal pricing supplies the selected stay’s total. Before a valid selection there is no price summary; the reservation page does not explain seasonal rules or percentages. Date changes recalculate the total, with deposit and optional cleaning identified separately.
+- [FR-PRICE-001–007](16-central-pricing.md): central seasonal pricing supplies the selected stay’s total. Before a valid selection there is no price summary; the reservation page does not explain seasonal rules or percentages. Date changes recalculate the total, with the refundable deposit excluded and an unchecked optional final-cleaning checkbox adding €50 once per stay when selected. The total and WhatsApp message include the current cleaning choice.
 
 ## Current Implementation
 

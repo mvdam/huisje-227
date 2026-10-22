@@ -1,5 +1,5 @@
 import { WHATSAPP_RECIPIENT } from "../config/site";
-import { formatPrice } from "../data/pricing";
+import { formatPrice, FINAL_CLEANING_FEE } from "../data/pricing";
 
 function field(data: FormData, name: string): string {
   return String(data.get(name) ?? "").trim();
@@ -27,8 +27,9 @@ export function bookingMessage(data: FormData, price: { total: number; nights: n
     `Kinderen: ${field(data, "kinderen")}`,
     `Baby’s: ${field(data, "baby")}`,
     `Aantal nachten: ${price.nights}`,
+    `Eindschoonmaak: ${data.has("eindschoonmaak") ? `Ja (${formatPrice(FINAL_CLEANING_FEE)}, inbegrepen)` : `Nee (optioneel ${formatPrice(FINAL_CLEANING_FEE)})`}`,
     `Totale huurprijs: ${formatPrice(price.total)}`,
-    "Exclusief €300 terugbetaalbare borg en eventuele eindschoonmaak (€50).",
+    "Exclusief €300 terugbetaalbare borg.",
     `Opmerkingen: ${field(data, "opmerkingen") || "Geen"}`,
     "", "Graag ontvang ik een bevestiging van deze aanvraag.",
   ].join("\n");

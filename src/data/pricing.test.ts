@@ -46,3 +46,12 @@ test("holiday boundaries, off-peak rate, optional May week and incomplete future
   expect(getStayPrice("2030-09-02", "2030-09-09")).toBeNull();
   expect(getStayPrice("2025-12-27", "2026-01-03")).toBeNull();
 });
+
+
+test("cleaning adds a flat fee per stay only when selected and requires valid dates", () => {
+  expect(getStayPrice("2027-07-17", "2027-07-24", true)).toEqual({ nights: 7, total: 1550 });
+  expect(getStayPrice("2027-09-11", "2027-09-25", true)).toEqual({ nights: 14, total: 2300 });
+  expect(getStayPrice("2027-09-11", "2027-09-25", false)).toEqual({ nights: 14, total: 2250 });
+  expect(getStayPrice("", "2027-07-24", true)).toBeNull();
+  expect(getStayPrice("2031-07-17", "2031-07-24", true)).toBeNull();
+});

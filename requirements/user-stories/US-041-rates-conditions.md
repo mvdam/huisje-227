@@ -17,7 +17,7 @@
 
 - The page states arrival on Saturday after 12:00 and departure on Saturday before 10:00.
 
-- Rates come from the central pricing JSON: €1,400 per week during the combined Dutch summer holiday and €1,050 per week outside it; the page does not explain percentages or nightly calculation rules
+- Rates come from the central pricing JSON: €1,500 per week during the combined Dutch school holidays and €1,125 per week outside them; the page does not explain percentages or nightly calculation rules
 - Deposit ("borg") amount is stated: €300, teruggestort binnen 5 dagen na vertrek
 - Payment terms are explained: 20% aanbetaling bij boeking (via Tikkie of contant), restbedrag 6 weken voor aankomst
 - Cleaning fee option is stated: eindschoonmaak €50 extra (optioneel)

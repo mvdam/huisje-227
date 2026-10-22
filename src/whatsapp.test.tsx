@@ -78,7 +78,7 @@ test("booking includes current form values, seasonal price and conditions withou
   change("Aankomst", "2027-09-11"); change("Vertrek", "2027-09-18");
   fireEvent.click(screen.getByRole("button", { name: "Aanvragen via WhatsApp" }));
   const message = openedMessage();
-  for (const text of ["Reserveringsaanvraag vakantiehuis 227", "Naam: Zoë & René", "Telefoon: 0612345678", "E-mail: zoe@example.com", "Aankomst: 2027-09-11", "Vertrek: 2027-09-18", "Volwassenen: 1", "Kinderen: 2", "Baby’s: 1", "Aantal nachten: 7", "1.050", "€300", "€50", "Graag een bedje & informatie.\nDank je!"]) {
+  for (const text of ["Reserveringsaanvraag vakantiehuis 227", "Naam: Zoë & René", "Telefoon: 0612345678", "E-mail: zoe@example.com", "Aankomst: 2027-09-11", "Vertrek: 2027-09-18", "Volwassenen: 1", "Kinderen: 2", "Baby’s: 1", "Aantal nachten: 7", "1.125", "€300", "€50", "Graag een bedje & informatie.\nDank je!"]) {
     expect(message).toContain(text);
   }
   expect(message).not.toContain("2027-07-17");
@@ -95,7 +95,7 @@ test("calendar selection is used in the booking message, including default guest
   const message = openedMessage();
   expect(message).toContain("Aankomst: 2027-07-24");
   expect(message).toContain("Vertrek: 2027-07-31");
-  expect(message).toContain("1.400");
+  expect(message).toContain("1.500");
   expect(message).toContain("Volwassenen: 2");
   expect(message).toContain("Kinderen: 0");
   expect(message).toContain("Baby’s: 0");

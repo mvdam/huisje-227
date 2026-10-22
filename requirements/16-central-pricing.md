@@ -8,12 +8,12 @@
 
 | ID | Requirement | Source |
 | --- | --- | --- |
-| FR-PRICE-001 | `website-content/pricing.json` shall define the central weekly rental rate and currency, initially EUR 1400, an off-peak multiplier of 0.75, and yearly summer-holiday boundaries | [pricing.json](../website-content/pricing.json) |
-| FR-PRICE-002 | The rates page shall display summer and off-peak weekly rates from the central configuration. The reservation form shall show only the selected stay’s total and night count, without explaining seasonal pricing or percentages; before a complete valid selection it shall display no price summary | [US-104](user-stories/US-104-central-pricing.md) |
-| FR-PRICE-003 | A valid arrival/departure selection with configured holiday dates for every included year shall display the total rental price and night count, updating for calendar clicks and manual edits; incomplete, invalid or non-increasing ranges shall not display a total | [US-104](user-stories/US-104-central-pricing.md) |
-| FR-PRICE-004 | The rental total shall sum the applicable nightly rates: full weekly rate ÷ 7 during the combined Dutch summer holiday and 75% of that rate outside it, rounded once to cents and unaffected by daylight-saving transitions | [US-104](user-stories/US-104-central-pricing.md) |
+| FR-PRICE-001 | `website-content/pricing.json` shall define the central weekly rental rate and currency, EUR 1500, an off-peak multiplier of 0.75, and yearly school-holiday periods and explicit verified calendar coverage | [pricing.json](../website-content/pricing.json) |
+| FR-PRICE-002 | The rates page shall display school-holiday high-season and off-peak weekly rates from the central configuration. The reservation form shall show only the selected stay’s total and night count, without explaining seasonal pricing or percentages; before a complete valid selection it shall display no price summary | [US-104](user-stories/US-104-central-pricing.md) |
+| FR-PRICE-003 | A valid arrival/departure selection within verified holiday-calendar coverage shall display the total rental price and night count, updating for calendar clicks and manual edits; incomplete, invalid or non-increasing ranges shall not display a total | [US-104](user-stories/US-104-central-pricing.md) |
+| FR-PRICE-004 | The rental total shall sum the applicable nightly rates: full weekly rate ÷ 7 during the combined Dutch school holidays and 75% of that rate outside it, rounded once to cents and unaffected by daylight-saving transitions | [US-104](user-stories/US-104-central-pricing.md) |
 | FR-PRICE-005 | Prices shall use Dutch euro formatting and clearly state that the refundable deposit and optional cleaning are separate; availability feedback shall remain visible independently | [US-104](user-stories/US-104-central-pricing.md) |
-| FR-PRICE-006 | Full-price summer dates shall span the earliest start through the latest end across Noord, Midden and Zuid, sourced from official dates. The JSON end is exclusive. Missing yearly holiday data shall show a contact message instead of a guessed total | [US-104](user-stories/US-104-central-pricing.md) |
+| FR-PRICE-006 | Full-price school holidays shall cover Christmas, spring, May, summer and autumn, combining Noord, Midden and Zuid using published government dates (including spring/autumn advisory dates). Optional school-specific May extensions and standalone public holidays are excluded. The JSON end is exclusive; overlapping holiday periods count each night once. Outside verified calendar coverage, show a contact message instead of guessing a total | [US-104](user-stories/US-104-central-pricing.md) |
 
 ## Sources
 
@@ -22,3 +22,9 @@
 ## Traceability
 
 FR-PRICE-001–006 → [US-104](user-stories/US-104-central-pricing.md).
+
+## Calendar coverage
+
+`schoolHolidays` replaces `summerHolidays`. Official/regional government dates are configured from 1 January 2026 through 1 September 2030 (`holidayCalendar.validUntil = 2030-09-02`, exclusive); autumn/Christmas 2030 are not guessed. Full calendar coverage is available for the currently published 2026 and 2027 rental seasons. Christmas ranges may cross calendar years. Changing pricing does not change reservation/season availability.
+
+The initial current rates are €1,500 per holiday week and €1,125 outside school holidays (75%). Full weekly stays retain those exact totals; partial/mixed stays are rounded only after summing the applicable nightly rates.

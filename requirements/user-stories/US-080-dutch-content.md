@@ -19,7 +19,7 @@
 - All form labels and buttons are in Dutch
 - All content text is in Dutch
 - No English template text remains visible to visitors
-- SEO meta tags (description, keywords, author) are filled in
+- SEO metadata uses route-specific Dutch descriptions and real author values. Meta-keywords are not an SEO acceptance criterion; see [SEO-optimalisatie](../19-seo-optimalisatie.md).
 
 ## Related Requirements
 

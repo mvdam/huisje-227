@@ -33,3 +33,7 @@ Availability is maintained in one JSON file and consumed by the website. The Mar
 ## Focus Track
 
 - `quality` — maintainability and consistent availability feedback.
+
+## Visual distinction
+
+Available periods use a muted sage-green fill and solid green border. Reserved periods use a warm sand/clay fill with a dashed border and dark brown text. Status labels stay explicit and readable, including disabled buttons in iOS Safari. Color is not the only distinguishing feature; only available periods receive the green selection/hover highlight.

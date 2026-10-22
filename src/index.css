@@ -178,6 +178,44 @@ textarea {
     box-shadow 0.2s ease;
 }
 
+/* Constrain Safari's filled native date value as well as the input itself. */
+.home-availability-field,
+.huisje-availability-field,
+.reserveren-form-field {
+  min-width: 0;
+}
+
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  display: block;
+  min-height: 1.5em;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {

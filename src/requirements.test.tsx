@@ -98,7 +98,7 @@ test("tarievenpagina toont prijs, borg en betaalvoorwaarden", () => {
   expect(container.querySelector(".tarieven-hero")).toHaveStyle({
     backgroundImage: "url(/images/slider/slider-1.jpeg)",
   });
-  expect(screen.getByText(/€\s*1\.400/)).toBeInTheDocument();
+  expect(screen.getByText(/€\s*1\.500/)).toBeInTheDocument();
   expect(screen.getByText(/€300 borg/)).toBeInTheDocument();
   expect(screen.getByText(/Aanbetaling 20%/)).toBeInTheDocument();
   expect(screen.getByText(/maximaal 6 weken verhuren/)).toBeInTheDocument();

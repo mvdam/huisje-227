@@ -3,7 +3,16 @@ import { isValidDate } from "./reservations";
 
 export const WEEKLY_RATE = pricing.weeklyRate;
 export const OFF_PEAK_WEEKLY_RATE = WEEKLY_RATE * pricing.offPeakMultiplier;
-const SUMMER_HOLIDAYS: Record<string, { start: string; end: string }> = pricing.summerHolidays;
+// Merge touching/overlapping holiday ranges so a night is never counted twice.
+const HOLIDAY_RANGES = Object.values(pricing.schoolHolidays).flat()
+  .map((period) => ({ start: Date.parse(period.start), end: Date.parse(period.end) }))
+  .sort((a, b) => a.start - b.start)
+  .reduce<{ start: number; end: number }[]>((ranges, period) => {
+    const last = ranges.at(-1);
+    if (last && period.start <= last.end) last.end = Math.max(last.end, period.end);
+    else ranges.push({ ...period });
+    return ranges;
+  }, []);
 
 export function formatPrice(amount: number): string {
   return new Intl.NumberFormat("nl-NL", {
@@ -24,18 +33,12 @@ export function getStayPrice(start: string, end: string): {
   if (nights <= 0) return null;
   const arrival = Date.parse(start);
   const departure = Date.parse(end);
-  let summerNights = 0;
-  const lastNightYear = new Date(departure - 86_400_000).getUTCFullYear();
-  for (let year = Number(start.slice(0, 4)); year <= lastNightYear; year++) {
-    const summer = SUMMER_HOLIDAYS[String(year)];
-    // Do not silently apply a discount to a year without published holiday dates.
-    if (!summer) return null;
-    summerNights += Math.max(0,
-      Math.min(departure, Date.parse(summer.end))
-      - Math.max(arrival, Date.parse(summer.start)),
-    ) / 86_400_000;
-  }
-  const total = (summerNights * WEEKLY_RATE
-    + (nights - summerNights) * OFF_PEAK_WEEKLY_RATE) / 7;
+  // Outside the verified calendar, do not guess which nights are discounted.
+  if (start < pricing.holidayCalendar.validFrom || end > pricing.holidayCalendar.validUntil) return null;
+  const holidayNights = HOLIDAY_RANGES.reduce((sum, period) => sum + Math.max(0,
+    Math.min(departure, period.end) - Math.max(arrival, period.start),
+  ) / 86_400_000, 0);
+  const total = (holidayNights * WEEKLY_RATE
+    + (nights - holidayNights) * OFF_PEAK_WEEKLY_RATE) / 7;
   return { nights, total: Math.round(total * 100) / 100 };
 }

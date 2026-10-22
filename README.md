@@ -38,11 +38,13 @@ Het jaaroverzicht en de controle van aankomst en vertrek gebruiken hetzelfde JSO
 
 ## Huurprijs bijwerken
 
-Stel de prijs in via `website-content/pricing.json`: `weeklyRate` is de volledige weekprijs (nu €1400), `offPeakMultiplier` is het aandeel buiten de zomervakantie (nu 0.75, dus €1050 per week), en `currency` is `EUR`. De tarievenpagina en het reserveringsformulier gebruiken deze centrale bron.
+Stel de prijs in via `website-content/pricing.json`: `weeklyRate` is de hoogseizoenprijs (nu €1500 per week), `offPeakMultiplier` is het aandeel daarbuiten (0.75, dus €1125 per week) en `currency` is `EUR`. De tarievenpagina, de reserveringsberekening en WhatsApp-aanvraag gebruiken dezelfde bron.
 
-Onder `summerHolidays` staat per jaar de gecombineerde Nederlandse zomervakantie: van de eerste vakantiedag in Noord, Midden of Zuid tot en met de laatste vakantiedag van deze regio’s. `start` is inclusief; `end` is exclusief en dus de dag na de laatste vakantiedag. Voor 2027 loopt het volledige tarief van 10 juli tot en met 5 september (`end`: `2027-09-06`). De datums voor 2026–2030 zijn gebaseerd op [de officiële schoolvakantieregeling, artikel 6](https://zoek.officielebekendmakingen.nl/stcrt-2024-19237.html) en [Rijksoverheid 2027](https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/zomervakantie/zomervakantie-2027).
+Onder `schoolHolidays` staan kerst-, voorjaars-, mei-, zomer- en herfstvakantie, gecombineerd voor Noord, Midden en Zuid. De bron is de [officiële schoolvakantieregeling en adviesdata](https://zoek.officielebekendmakingen.nl/stcrt-2024-19237.html), aangevuld met de [Rijksoverheid-overzichten](https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/overzicht-schoolvakanties-per-schooljaar/overzicht-schoolvakanties-2026-2027). Voor voorjaar/herfst volgen we de gepubliceerde adviesdata. De facultatieve extra meivakantieweek, schoolspecifieke afwijkingen en losse feestdagen zijn niet automatisch hoogseizoen.
 
-De huurprijs wordt per kalendernacht berekend: weekprijs gedeeld door zeven, met het zomertarief of 75%-tarief van die nacht. Bij een verblijf over een tariefgrens worden beide tarieven gecombineerd; het totaal wordt afgerond op centen. Borg en optionele eindschoonmaak vallen buiten de huurprijs. Voeg voor een nieuw jaar ook de officiële zomervakantiedatums toe; zonder deze datums toont het formulier geen totaal en vraagt het om contact. Wijzigingen worden zichtbaar na bouwen en publiceren.
+`start` is inclusief; `end` is exclusief. De huurprijs wordt per kalendernacht berekend; overlappende vakanties tellen niet dubbel. Bij een verblijf over een tariefgrens worden beide tarieven gecombineerd; alleen het uiteindelijke bedrag wordt op centen afgerond. Borg en optionele eindschoonmaak vallen buiten de huurprijs.
+
+`holidayCalendar.validFrom` en `validUntil` begrenzen de periode waarvoor alle vakantiegegevens gecontroleerd zijn: momenteel 1 januari 2026 tot 2 september 2030 (exclusief). Buiten deze dekking toont het formulier geen totaal. Voeg officiële periodes toe en verleng de dekking voordat je verdere seizoenen publiceert; raad ontbrekende herfst-/kerstvakanties van 2030 niet. Wijzigingen worden zichtbaar na bouwen en publiceren.
 
 ## Formulieren via WhatsApp
 

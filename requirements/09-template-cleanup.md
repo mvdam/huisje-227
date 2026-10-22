@@ -15,7 +15,7 @@ This document captures all remaining Colorlib "Sogo Hotel" template defaults tha
 |----|------------|--------|
 | FR-TC-001 | All page `<title>` elements shall use "Vakantie op de Bongerd" with a page-specific variant | [RouteMetadata.tsx](../src/components/RouteMetadata.tsx) |
 | FR-TC-002 | The site logo shall display "Vakantie op de Bongerd" instead of "Sogo Hotel" | [Navigation.tsx](../src/components/Navigation.tsx) |
-| FR-TC-003 | SEO meta tags (`description`, `keywords`, `author`) shall be populated with real values on all pages | [Home.tsx](../src/pages/Home.tsx), and all other pages |
+| FR-TC-003 | SEO metadata shall use route-specific descriptions and real author values; meta-keywords are not an SEO acceptance criterion. See [SEO-optimalisatie](19-seo-optimalisatie.md) for the planned complete SEO scope | [Home.tsx](../src/pages/Home.tsx), and all other pages |
 
 ## Functional Requirements — Navigation Localization
 

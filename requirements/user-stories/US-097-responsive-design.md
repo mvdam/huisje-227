@@ -25,6 +25,8 @@
 
 - On iPhone portrait layouts, the amenities tabs have equal-width columns, separate borders and identical rounded corners. Every amenities category uses the same 2rem preceding gap (including the transition between stacked desktop columns) and 0.75rem between its heading and content.
 
+- Native date fields on the homepage, house and reservation pages stay inside their columns in iPhone Safari both empty and after selecting/changing a date. The input and WebKit date-value/edit wrappers are bounded; the native picker remains usable.
+
 ## Related Requirements
 
 - [FR-A-020](../11-accessibility.md) — Responsive layout 320px–2560px

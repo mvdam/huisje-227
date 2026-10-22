@@ -1,27 +1,147 @@
 {
-  "weeklyRate": 1400,
+  "weeklyRate": 1500,
   "currency": "EUR",
   "offPeakMultiplier": 0.75,
-  "summerHolidays": {
-    "2026": {
-      "start": "2026-07-04",
-      "end": "2026-08-31"
-    },
-    "2027": {
-      "start": "2027-07-10",
-      "end": "2027-09-06"
-    },
-    "2028": {
-      "start": "2028-07-08",
-      "end": "2028-09-04"
-    },
-    "2029": {
-      "start": "2029-07-07",
-      "end": "2029-09-03"
-    },
-    "2030": {
-      "start": "2030-07-06",
-      "end": "2030-09-02"
-    }
+  "holidayCalendar": {
+    "validFrom": "2026-01-01",
+    "validUntil": "2030-09-02",
+    "regions": [
+      "Noord",
+      "Midden",
+      "Zuid"
+    ],
+    "source": "https://zoek.officielebekendmakingen.nl/stcrt-2024-19237.html"
+  },
+  "schoolHolidays": {
+    "2026": [
+      {
+        "name": "Kerstvakantie (vervolg)",
+        "start": "2026-01-01",
+        "end": "2026-01-05"
+      },
+      {
+        "name": "Voorjaarsvakantie",
+        "start": "2026-02-14",
+        "end": "2026-03-02"
+      },
+      {
+        "name": "Meivakantie",
+        "start": "2026-04-25",
+        "end": "2026-05-04"
+      },
+      {
+        "name": "Zomervakantie",
+        "start": "2026-07-04",
+        "end": "2026-08-31"
+      },
+      {
+        "name": "Herfstvakantie",
+        "start": "2026-10-10",
+        "end": "2026-10-26"
+      },
+      {
+        "name": "Kerstvakantie",
+        "start": "2026-12-19",
+        "end": "2027-01-04"
+      }
+    ],
+    "2027": [
+      {
+        "name": "Voorjaarsvakantie",
+        "start": "2027-02-13",
+        "end": "2027-03-01"
+      },
+      {
+        "name": "Meivakantie",
+        "start": "2027-04-24",
+        "end": "2027-05-03"
+      },
+      {
+        "name": "Zomervakantie",
+        "start": "2027-07-10",
+        "end": "2027-09-06"
+      },
+      {
+        "name": "Herfstvakantie",
+        "start": "2027-10-16",
+        "end": "2027-11-01"
+      },
+      {
+        "name": "Kerstvakantie",
+        "start": "2027-12-25",
+        "end": "2028-01-10"
+      }
+    ],
+    "2028": [
+      {
+        "name": "Voorjaarsvakantie",
+        "start": "2028-02-19",
+        "end": "2028-03-06"
+      },
+      {
+        "name": "Meivakantie",
+        "start": "2028-04-29",
+        "end": "2028-05-08"
+      },
+      {
+        "name": "Zomervakantie",
+        "start": "2028-07-08",
+        "end": "2028-09-04"
+      },
+      {
+        "name": "Herfstvakantie",
+        "start": "2028-10-14",
+        "end": "2028-10-30"
+      },
+      {
+        "name": "Kerstvakantie",
+        "start": "2028-12-23",
+        "end": "2029-01-08"
+      }
+    ],
+    "2029": [
+      {
+        "name": "Voorjaarsvakantie",
+        "start": "2029-02-10",
+        "end": "2029-02-26"
+      },
+      {
+        "name": "Meivakantie",
+        "start": "2029-04-28",
+        "end": "2029-05-07"
+      },
+      {
+        "name": "Zomervakantie",
+        "start": "2029-07-07",
+        "end": "2029-09-03"
+      },
+      {
+        "name": "Herfstvakantie",
+        "start": "2029-10-13",
+        "end": "2029-10-29"
+      },
+      {
+        "name": "Kerstvakantie",
+        "start": "2029-12-22",
+        "end": "2030-01-07"
+      }
+    ],
+    "2030": [
+      {
+        "name": "Voorjaarsvakantie",
+        "start": "2030-02-16",
+        "end": "2030-03-04"
+      },
+      {
+        "name": "Meivakantie",
+        "start": "2030-04-27",
+        "end": "2030-05-06"
+      },
+      {
+        "name": "Zomervakantie",
+        "start": "2030-07-06",
+        "end": "2030-09-02"
+      }
+    ]
   }
 }

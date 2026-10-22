@@ -692,21 +692,6 @@
     text-align: left;
 }
 
-  /* Safari date controls otherwise use their own intrinsic width/alignment. */
-  .home-availability-field input[type="date"] {
-    -webkit-appearance: none;
-    appearance: none;
-  }
-
-  .home-availability-field input[type="date"]::-webkit-date-and-time-value {
-    min-height: 1.5em;
-    text-align: left;
-  }
-
-  .home-availability-field input[type="date"]::-webkit-datetime-edit {
-    padding: 0;
-  }
-
   .home-availability-btn {
     grid-column: 1 / -1;
     width: 100%;

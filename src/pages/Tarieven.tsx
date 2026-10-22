@@ -33,7 +33,7 @@ export default function Tarieven() {
       {/* Price Banner */}
       <section className="tarieven-price-banner">
         <h2 className="tarieven-price-label">Prijs per week</h2>
-        <p>Zomervakantie</p>
+        <p>Hoogseizoen · schoolvakanties</p>
         <p className="tarieven-price-amount">{formatPrice(WEEKLY_RATE)}</p>
         <p>Overige periodes: {formatPrice(OFF_PEAK_WEEKLY_RATE)} per week.</p>
       </section>

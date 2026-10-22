@@ -40,3 +40,9 @@ The website shall be accessible to all visitors, including those with visual imp
 | FR-A-023 | Images and media shall scale proportionally and not overflow their containers at any viewport width                 | All pages |
 | FR-A-025 | On phones, availability forms shall use a full-width aligned grid with paired date fields (stacked below 381px), three guest-count fields and a full-width action. Homepage controls shall also remain aligned in iPhone portrait Safari, with bounded native date widths in both empty and filled states across homepage, house and reservation forms, left-aligned date text and consistent 52px heights. Contact and reservation controls/actions shall fill their container with 50px minimum touch height, 16px text and no horizontal overflow | Home, house, contact and reservation pages |
 | FR-A-024 | Text shall remain readable without zooming on mobile devices; base font size shall be at least 16px                 | All pages |
+
+## Verminderde beweging
+
+| ID | Requirement | Story |
+| --- | --- | --- |
+| FR-A-026 | Respecteer de bewegingsvoorkeur bij laden en wijzigingen: bij reduced motion geen homepageparallax, galerie-autoplay of smooth scrolling in de homepagebediening; toon reveal-inhoud direct en minimaliseer CSS-animaties/overgangen. Handmatige bediening blijft werken | [US-113](user-stories/US-113-verminderde-beweging.md) |

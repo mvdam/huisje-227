@@ -1,3 +1,4 @@
+import OptimizedImage from "../components/OptimizedImage";
 import { getFirstAvailablePeriod, parseLocalDate, toDateInputValue } from "../data/reservations";
 import { SLIDER_ALT_TEXTS } from "../data/photos";
 import {
@@ -9,7 +10,7 @@ import {
   KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { publicAsset, publicAssetUrl } from "../utils/publicAsset";
+import { publicAsset, heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import { SITE_NAME } from "../config/site";
 import "./Home.css";
 
@@ -212,7 +213,8 @@ function ImageLightbox({
       >
         &#8249;
       </button>
-      <img
+      <OptimizedImage
+        loading="eager"
         src={images[index]}
         alt={SLIDER_ALT_TEXTS[index]}
         className="home-lightbox-img"
@@ -502,11 +504,11 @@ function TabColumn({
       {data.map((section) => (
         <div className="home-tab-section" key={section.title}>
           {section.heading ? (
-            <h4>
+            <h3>
               <span className="home-tab-category-heading">{section.title}</span>
-            </h4>
+            </h3>
           ) : (
-            <h4>{section.title}</h4>
+            <h3>{section.title}</h3>
           )}
           {section.items ? (
             <ul>
@@ -604,7 +606,7 @@ export default function Home() {
       kinderen,
       baby,
     });
-    navigate(`/reserveren?${params.toString()}`);
+    navigate(`/reserveren/?${params.toString()}`);
   };
 
   const handleTabKeyDown = (
@@ -702,7 +704,7 @@ export default function Home() {
       <section
         className="home-hero"
         style={{
-          backgroundImage: publicAssetUrl("images/hero_4.jpg"),
+          ...heroBackground("images/hero_4.jpg"),
           backgroundPosition: `center calc(50% + ${heroOffset}px)`,
         }}
       >
@@ -710,6 +712,7 @@ export default function Home() {
         <div className="home-hero-content">
           <p className="home-hero-tagline">Vakantie begint hier!</p>
           <h1 className="home-hero-heading">Capfun De Bongerd</h1>
+          <p>Vakantiehuis 227 · Particuliere verhuur</p>
         </div>
         <button
           className="home-scroll-indicator"
@@ -802,7 +805,7 @@ export default function Home() {
               op 5-sterrencamping Capfun De Bongerd.
             </p>
             <div className="home-welcome-actions">
-              <Link to="/het-huisje" className="home-btn-primary">
+              <Link to="/het-huisje/" className="home-btn-primary">
                 Lees meer
               </Link>
               <button
@@ -818,12 +821,12 @@ export default function Home() {
             </div>
           </div>
           <div className="home-welcome-images">
-            <img
+            <OptimizedImage
               src={publicAsset("images/slider/slider-2.jpeg")}
               alt="Vakantiehuis 227 met terras, eettafel en trampoline"
               className="home-welcome-img-main"
             />
-            <img
+            <OptimizedImage
               src={publicAsset("images/slider/slider-3.jpeg")}
               alt="Overdekte loungehoek met barbecue bij het huisje"
               className="home-welcome-img-accent"
@@ -843,7 +846,7 @@ export default function Home() {
         <div className="home-highlights-grid">
           {HIGHLIGHT_CARDS.map((card) => (
             <div className="home-highlight-card" key={card.title}>
-              <img src={card.img} alt={card.title} />
+              <OptimizedImage src={card.img} alt={card.title} />
               <h3>{card.title}</h3>
               <p>{card.sub}</p>
             </div>
@@ -941,7 +944,7 @@ export default function Home() {
                   }
                 }}
               >
-                <img src={src} alt={SLIDER_ALT_TEXTS[i]} />
+                <OptimizedImage src={src} alt={SLIDER_ALT_TEXTS[i]} />
               </div>
             ))}
           </div>
@@ -966,7 +969,7 @@ export default function Home() {
           </button>
         </div>
         <p className="home-gallery-more">
-          <Link to="/fotos" className="home-btn-primary">
+          <Link to="/fotos/" className="home-btn-primary">
             Bekijk alle foto’s
           </Link>
         </p>
@@ -1109,7 +1112,7 @@ export default function Home() {
         <div className="home-activities-grid">
           {ACTIVITY_CARDS.map((card) => (
             <div className="home-activity-card" key={card.title}>
-              <img src={card.img} alt={`${card.title} op Capfun De Bongerd`} />
+              <OptimizedImage src={card.img} alt={`${card.title} op Capfun De Bongerd`} />
               <h3>{card.title}</h3>
               <p>{card.desc}</p>
             </div>
@@ -1128,7 +1131,7 @@ export default function Home() {
         <div className="home-cta-overlay" />
         <div className="home-cta-inner">
           <h2>Wil je ook van ons huisje gebruik maken?</h2>
-          <Link to="/reserveren" className="home-btn-primary">
+          <Link to="/reserveren/" className="home-btn-primary">
             Reserveer nu!
           </Link>
         </div>

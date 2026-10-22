@@ -21,6 +21,8 @@
 - The menu can be closed by tapping the toggle again
 - The mobile navigation displays all menu labels in Dutch
 
+- Selecting a menu link or the home logo closes the mobile menu; Escape closes it while focus is in the navigation. The toggle exposes its expanded state and controlled menu to assistive technology.
+
 ## Related Requirements
 
 - [FR-003](../01-navigation.md) — Mobile menu toggle with fade animation

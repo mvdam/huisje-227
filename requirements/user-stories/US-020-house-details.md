@@ -26,6 +26,8 @@
   - **Schuur** (separate section): wasmachine, droger, koelkast met vriesvak, buitenspeelgoed, fietsen en steppen
   - **Tuin**: luxe partytent met loungebank/heater/verlichting, eettafel met 6 stoelen, tuinhaard/vuurkorf, kogel BBQ, grasveldje voor tent
 
+- The house-page availability form passes arrival, departure and all guest counts to `/reserveren`; unlike the homepage, its current arrival minimum is today. The homepage-specific first-available-period rule is described in US-110.
+
 ## Related Requirements
 
 - [FR-050](../03-het-huisje.md) — Hero section and breadcrumb

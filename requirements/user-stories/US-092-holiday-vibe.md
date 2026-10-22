@@ -19,6 +19,10 @@
 - All pages use the shared heading scale: Poppins page/section titles and bold Poppins card/utility headings and consistent color/spacing by surface.
 - Photo backgrounds, footer headings and green category/pricing badges retain their shared high-contrast treatments; the pricing title remains non-white.
 
+- Hero and content photography match the adjacent subject, with distinct locally available hero photos for the information pages and a suitable crop.
+- Headings use the shared Poppins weights (600 for H1/H2, 700 for smaller headings); action text is vertically centered, including full-width mobile buttons.
+- Browser/app branding is covered by [US-111](US-111-herkenbare-huisstijl.md).
+
 ## Related Requirements
 
 - [FR-VD-040](../10-visual-design.md) — Holiday atmosphere with clean modern design

@@ -26,7 +26,7 @@ test("homepage bevat de afgevinkte kerninhoud en 33 beschrijvende galerijbeelden
     screen.getByRole("heading", { name: "Capfun De Bongerd" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Vakantie begint hier!")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Bekijk alle foto’s" })).toHaveAttribute("href", "/fotos");
+  expect(screen.getByRole("link", { name: "Bekijk alle foto’s" })).toHaveAttribute("href", "/fotos/");
   expect(screen.getByLabelText("Aankomst")).toHaveAttribute("type", "date");
   expect(screen.getByText("Ruime zonnige tuin")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Recensies" })).toBeInTheDocument();
@@ -83,7 +83,7 @@ test("aankomstpagina toont praktische informatie zonder placeholdercodes", () =>
   const { container } = renderRoute(<AankomstVertrek />);
 
   expect(container.querySelector(".aankomst-hero")).toHaveStyle({
-    backgroundImage: "url(/images/slider/slider-12.jpeg)",
+    backgroundImage: "url(/images/optimized/images-slider-slider-12-1280.webp)",
   });
   expect(screen.getByText(/zaterdag na 12:00/)).toBeInTheDocument();
   expect(screen.getByText(/zaterdag voor 10:00/)).toBeInTheDocument();
@@ -96,7 +96,7 @@ test("tarievenpagina toont prijs, borg en betaalvoorwaarden", () => {
   const { container } = renderRoute(<Tarieven />);
 
   expect(container.querySelector(".tarieven-hero")).toHaveStyle({
-    backgroundImage: "url(/images/slider/slider-1.jpeg)",
+    backgroundImage: "url(/images/optimized/images-slider-slider-1-1280.webp)",
   });
   expect(screen.getByText(/€\s*1\.500/)).toBeInTheDocument();
   expect(screen.getByText(/€300 borg/)).toBeInTheDocument();
@@ -152,7 +152,7 @@ test("footer bevat contact en Nederlandse links zonder verwijderde onderdelen", 
   expect(screen.getByText("vakantieopdebongerd@proton.me")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Het huisje" })).toHaveAttribute(
     "href",
-    "/het-huisje",
+    "/het-huisje/",
   );
   expect(screen.queryByRole("form")).not.toBeInTheDocument();
   expect(screen.queryByText(/nieuwsbrief/i)).not.toBeInTheDocument();
@@ -174,10 +174,10 @@ test("routegebonden metadata gebruikt Nederlandse titels en een auteur", () => {
   );
   expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://www.vakantieopdebongerd.nl/tarieven",
+    "https://www.vakantieopdebongerd.nl/tarieven/",
   );
   expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
     "content",
-    "https://www.vakantieopdebongerd.nl/tarieven",
+    "https://www.vakantieopdebongerd.nl/tarieven/",
   );
 });

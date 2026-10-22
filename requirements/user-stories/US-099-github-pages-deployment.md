@@ -29,7 +29,8 @@ focus_track: "quality"
 - **AC-4:** De workflow voert `npm run build` succesvol uit voordat een artifact wordt geüpload.
 - **AC-5:** Alleen de gegenereerde map `dist/` wordt als Pages-artifact geüpload; de broncode en repository-root worden niet gepubliceerd.
 - **AC-6:** De officiële GitHub Pages Actions publiceren het artifact naar de `github-pages` environment.
-- **AC-7:** Bij een fout tijdens installatie of build wordt geen nieuwe versie gepubliceerd.
+- **AC-7:** Bij een fout tijdens installatie, React-tests, build of statische SEO-/HTTP-controles wordt geen nieuwe versie gepubliceerd.
+- **AC-10:** De workflow behoudt de prerenderde route-indexen en de aparte noindex-404 uit de build; de homepage wordt niet naar `404.html` gekopieerd. Zie US-109.
 - **AC-8:** `https://www.vakantieopdebongerd.nl` laadt de React-app met werkende JavaScript-, CSS-, media- en navigatieroutes.
 - **AC-9:** De workflow behoudt uitsluitend de benodigde rechten: `contents: read`, `pages: write` en `id-token: write`.
 

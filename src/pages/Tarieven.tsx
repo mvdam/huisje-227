@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { publicAssetUrl } from "../utils/publicAsset";
+import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./Tarieven.css";
 import { WEEKLY_RATE, OFF_PEAK_WEEKLY_RATE, formatPrice } from "../data/pricing";
 
@@ -9,7 +9,7 @@ export default function Tarieven() {
       {/* Hero */}
       <section
         className="tarieven-hero"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-1.jpeg") }}
+        style={{ ...heroBackground("images/slider/slider-1.jpeg"), }}
       >
         <div className="tarieven-hero-overlay" />
         <div className="tarieven-hero-content">
@@ -102,7 +102,7 @@ export default function Tarieven() {
         <div className="tarieven-cta-overlay" />
         <div className="tarieven-cta-inner">
           <h2>Klaar om te boeken?</h2>
-          <Link to="/reserveren" className="tarieven-btn-primary">
+          <Link to="/reserveren/" className="tarieven-btn-primary">
             Reserveer nu!
           </Link>
         </div>

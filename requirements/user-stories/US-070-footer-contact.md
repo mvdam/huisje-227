@@ -20,6 +20,10 @@
 - All footer labels and link text are in Dutch
 - The footer is identical across all pages
 
+- Dutch quick links lead to the house, park, rates, reservation and contact routes. The copyright row and public website link remain visible.
+- The approved logo appears below the contact/link columns, right-aligned on desktop and centered when stacked; mobile quick links have compact spacing while retaining touch targets (US-111).
+- No newsletter form, Facebook/Instagram section or template attribution is shown; US-071 and US-072 remain retired.
+
 ## Related Requirements
 
 - [FR-100](../08-footer.md) — Property address

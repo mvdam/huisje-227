@@ -12,12 +12,11 @@ import HetPark from "./pages/HetPark";
 import Contact from "./pages/Contact";
 import Reserveren from "./pages/Reserveren";
 import "./App.css";
+import { PUBLIC_ROUTES } from "./config/seo";
 
-function App() {
+export function SiteContent() {
   return (
-    <BrowserRouter
-      basename={import.meta.env.BASE_URL}
-    >
+    <>
       <ScrollToTop />
       <RouteMetadata />
       <div className="App">
@@ -27,21 +26,21 @@ function App() {
         <Navigation />
         <main id="main-content">
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/het-huisje" element={<HetHuisje />} />
-            <Route path="/aankomst-vertrek" element={<AankomstVertrek />} />
-            <Route path="/tarieven" element={<Tarieven />} />
-            <Route path="/het-park" element={<HetPark />} />
-            <Route path="/fotos" element={<Fotos />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/reserveren" element={<Reserveren />} />
+            {PUBLIC_ROUTES.map((path) => <Route key={path} path={path} element={PAGE_ELEMENTS[path]} />)}
             <Route path="*" element={<h1>Pagina niet gevonden</h1>} />
           </Routes>
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </>
   );
 }
 
-export default App;
+const PAGE_ELEMENTS: Record<string, React.ReactElement> = {
+  "/": <Home />, "/het-huisje": <HetHuisje />, "/aankomst-vertrek": <AankomstVertrek />,
+  "/tarieven": <Tarieven />, "/het-park": <HetPark />, "/fotos": <Fotos />,
+  "/contact": <Contact />, "/reserveren": <Reserveren />,
+};
+export default function App() {
+  return <BrowserRouter basename={import.meta.env.BASE_URL}><SiteContent /></BrowserRouter>;
+}

@@ -28,6 +28,8 @@ focus_track: "quality"
 - **AC-7:** Available periods are keyboard-accessible buttons with an explicit selection hint; selecting one fills arrival and departure, marks the selected period, and updates availability feedback and the total rental price. Editing the dates manually updates the selection indicator and price. Booked periods cannot be selected; expired periods are hidden.
 - **AC-8:** Periods ending on or before today (local calendar date) are hidden. Years with no remaining periods are excluded, including when requested by URL; selection falls back to a visible year. If none remain, no year selector or calendar is shown and an explicit empty message is displayed.
 
+- Available and booked periods have subtly distinct backgrounds and borders (sage/solid versus clay/dashed) and text status labels, rather than color alone. The season selector and title have clear spacing.
+
 ## Related Requirements
 
 - [FR-RES-004](../15-central-reservation-data.md)

@@ -17,7 +17,7 @@
 
 - An animated mouse/scroll indicator is shown at the bottom of the hero section
 - Clicking the indicator smooth-scrolls to the first content section (`#next`)
-- The scroll animation duration is 500ms
+- Native smooth scrolling is used; with reduced motion enabled, scrolling is immediate (US-113)
 - Any visible text associated with the scroll indicator is in Dutch
 
 ## Related Requirements

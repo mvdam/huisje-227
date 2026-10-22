@@ -29,6 +29,8 @@
 - Expired periods and years with no remaining periods are hidden from the overview.
 - A complete valid date selection displays the total rental price and nights, without seasonal explanations or percentages; manual edits recalculate it. Without yearly holiday data, show a contact message instead of a price.
 
+- An unchecked optional final-cleaning checkbox adds the configured €50 once per stay when selected, removes it when deselected and preserves the choice after date edits. Both the displayed total and WhatsApp request include that choice (US-104).
+
 ## Related Requirements
 
 - [FR-070](../05-aankomst-vertrek-tarieven.md) — Saturday arrival and departure policy

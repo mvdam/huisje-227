@@ -28,6 +28,8 @@ focus_track: "quality"
 - The message preserves Dutch accents, special characters and line breaks through URL encoding.
 - No backend or messaging API credentials are required.
 
+- After editing the form, the previously prepared WhatsApp link is cleared. If the app does not open, a fallback “Open WhatsApp” link exposes the same prepared message.
+
 ## Related Requirements
 
 [WhatsApp form submission](../17-whatsapp-form-submission.md), [US-050](US-050-contact-form.md).

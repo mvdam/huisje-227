@@ -87,10 +87,10 @@ test("photo route loads directly with shared layout, metadata and active mobile 
   render(<App />);
   expect(screen.getByRole("heading", { name: "Foto’s", level: 1 })).toBeInTheDocument();
   expect(document.title).toBe("Foto’s | Vakantie op de Bongerd");
-  expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://www.vakantieopdebongerd.nl/fotos");
+  expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", "https://www.vakantieopdebongerd.nl/fotos/");
   expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   const link = screen.getByRole("link", { name: "Foto’s" });
-  expect(link).toHaveAttribute("href", "/fotos");
+  expect(link).toHaveAttribute("href", "/fotos/");
   expect(link).toHaveAttribute("aria-current", "page");
   const toggle = screen.getByRole("button", { name: "Navigatiemenu" });
   fireEvent.click(toggle);

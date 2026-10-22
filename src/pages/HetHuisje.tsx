@@ -1,6 +1,7 @@
+import OptimizedImage from "../components/OptimizedImage";
 import { useState, FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { publicAsset, publicAssetUrl } from "../utils/publicAsset";
+import { publicAsset, heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./HetHuisje.css";
 
 const FACILITIES = [
@@ -105,7 +106,7 @@ export default function HetHuisje() {
       kinderen,
       baby,
     });
-    navigate(`/reserveren?${params.toString()}`);
+    navigate(`/reserveren/?${params.toString()}`);
   };
 
   return (
@@ -113,7 +114,7 @@ export default function HetHuisje() {
       {/* 1. Hero */}
       <section
         className="huisje-hero"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-4.jpeg") }}
+        style={{ ...heroBackground("images/slider/slider-4.jpeg"), }}
       >
         <div className="huisje-hero-overlay" />
         <div className="huisje-hero-content">
@@ -215,7 +216,7 @@ export default function HetHuisje() {
             </p>
           </div>
           <div className="huisje-intro-image">
-            <img
+            <OptimizedImage
               src={publicAsset("images/slider/slider-2.jpeg")}
               alt="Vakantiehuis 227 met terras en trampoline"
             />
@@ -281,7 +282,7 @@ export default function HetHuisje() {
         <div className="huisje-cta-overlay" />
         <div className="huisje-cta-inner">
           <h2>Wil je ook van ons huisje gebruik maken?</h2>
-          <Link to="/reserveren" className="huisje-btn-primary">
+          <Link to="/reserveren/" className="huisje-btn-primary">
             Reserveer nu!
           </Link>
         </div>

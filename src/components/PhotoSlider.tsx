@@ -1,3 +1,4 @@
+import OptimizedImage from "./OptimizedImage";
 import { useRef, useState } from "react";
 import type { Photo } from "../data/photos";
 
@@ -75,7 +76,7 @@ export default function PhotoSlider({ photos }: { photos: Photo[] }) {
         {failed.has(photo.src) ? (
           <p className="photo-slider-error">Deze foto kon niet worden geladen. Je kunt verder bladeren.</p>
         ) : (
-          <img key={photo.src} src={photo.src} alt={photo.alt} draggable={false}
+          <OptimizedImage loading="eager" fetchPriority="high" sizes="(max-width: 1200px) 100vw, 1152px" key={photo.src} src={photo.src} alt={photo.alt} draggable={false}
             onError={() => setFailed((previous) => new Set([...previous, photo.src]))}
           />
         )}

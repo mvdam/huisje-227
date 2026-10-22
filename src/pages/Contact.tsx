@@ -3,7 +3,7 @@ import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import WhatsAppHandoff from "../components/WhatsAppHandoff";
 import { contactMessage, whatsappUrl, openWhatsApp } from "../utils/whatsapp";
-import { publicAssetUrl } from "../utils/publicAsset";
+import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./Contact.css";
 
 export default function Contact() {
@@ -28,7 +28,7 @@ export default function Contact() {
       {/* Hero */}
       <section
         className="contact-hero"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-2.jpeg") }}
+        style={{ ...heroBackground("images/slider/slider-2.jpeg"), }}
       >
         <div className="contact-hero-overlay" />
         <div className="contact-hero-content">
@@ -164,7 +164,7 @@ export default function Contact() {
         <div className="contact-cta-overlay" />
         <div className="contact-cta-inner">
           <h2>Wil je ook van ons huisje gebruik maken?</h2>
-          <Link to="/reserveren" className="contact-btn-primary">
+          <Link to="/reserveren/" className="contact-btn-primary">
             Reserveer nu!
           </Link>
         </div>

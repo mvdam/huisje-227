@@ -17,9 +17,10 @@
 - The responsive header shows the approved mascot/chalet logo (option 2) as a home link with accessible name “Vakantie op de Bongerd”.
 
 - The navigation menu is visible on all pages
-- The menu contains links to: Home, Het huisje, Aankomst & Vertrek, Tarieven & Voorwaarden, Het Park, Contact, and Reserveren
+- The menu contains links to: Home, Het huisje, Aankomst & Vertrek, Tarieven & Voorwaarden, Het Park, Foto’s, Contact, and Reserveren
 - All menu labels are in Dutch
 - Each link navigates to the correct page
+- The header switches to its scrolled appearance after passing 200px scroll distance.
 
 - Iedere paginawissel begint direct bovenaan zonder scrollanimatie, ook bij terug/vooruit navigeren of opnieuw openen van dezelfde route.
 

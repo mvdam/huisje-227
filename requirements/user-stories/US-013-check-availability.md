@@ -19,7 +19,9 @@
 - Date fields use a datepicker component
 - Guest count fields reflect max occupancy: Volwassenen (1, 2), Kinderen (0, 1, 2), Baby (0, 1)
 - A "Bekijk beschikbaarheid" button submits the form (Dutch label)
-- The form submits to a functioning backend or navigates to the reservation page with parameters
+- The form navigates to the reservation page with the selected ISO dates and guest-count query parameters
+
+- Homepage arrival/departure minima, invalid checkout clearing and the no-availability state follow [US-110](US-110-availability-date-selection.md).
 
 ## Related Requirements
 

@@ -1,3 +1,15 @@
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/fonts/inter-latin-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/poppins-latin-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/poppins-latin-700.woff2") format("woff2");
+}
 :root {
   /* Colors — Buitenleven redesign */
   --color-bg-base: #f5f1ec;
@@ -101,14 +113,14 @@ h4, h5, h6 { font-size: var(--heading-utility-size); }
 }
 
 /* Matching badges preserve contrast and variation on colored/photo surfaces. */
-.home-tab-column h4, .tarieven-price-label {
+.home-tab-column h3, .tarieven-price-label {
   --heading-color: var(--heading-badge-text);
   font-size: var(--heading-utility-size);
   font-weight: 700;
   line-height: 1.4;
   margin: 0 0 0.75rem;
 }
-.home-tab-column h4 { margin: 0; }
+.home-tab-column h3 { margin: 0; }
 .home-tab-category-heading { font: inherit; }
 
 .site-footer { --heading-color: var(--heading-badge-bg); }
@@ -255,4 +267,8 @@ code {
   .home-amenities {
     background-attachment: scroll;
   }
+}
+
+@media (max-width: 768px) {
+  [class$="-hero"] { background-image: var(--hero-mobile-image) !important; }
 }

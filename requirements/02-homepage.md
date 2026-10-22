@@ -37,6 +37,16 @@
 | FR-018 | The form shall submit to a real backend or navigate to the reservation page with the selected parameters                                                          | [Home.tsx](../src/pages/Home.tsx)      |
 | FR-019 | The submit button shall be labeled "Bekijk beschikbaarheid"                                                                                                       | [Home.tsx](../src/pages/Home.tsx) |
 
+### Datumgrenzen op de homepage
+
+Story: [US-110](user-stories/US-110-availability-date-selection.md).
+
+| ID | Requirement | Source |
+| --- | --- | --- |
+| FR-HOME-DATE-001 | De minimale aankomst is de start van de eerste vrije gepubliceerde kalenderperiode op of na vandaag (lokale kalenderdatum), met dezelfde weekindeling en reserveringsgegevens als het overzicht | Home.tsx, reservations.ts |
+| FR-HOME-DATE-002 | Na invullen van aankomst is de minimale vertrekdatum één kalenderdag later. Een bestaande vertrekdatum op of vóór de nieuwe aankomst wordt gewist; een latere blijft behouden. Na wissen van aankomst geldt opnieuw de eerste beschikbare aankomst als minimum | Home.tsx |
+| FR-HOME-DATE-003 | Zonder toekomstige vrije periode zijn de datumvelden en beschikbaarheidsknop uitgeschakeld en wordt een Nederlandse melding getoond | Home.tsx |
+
 ### Welcome Section
 
 | ID     | Requirement                                                                                                                 | Source                                     |

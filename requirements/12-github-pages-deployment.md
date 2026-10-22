@@ -36,6 +36,7 @@ De React-applicatie moet automatisch worden gebouwd en gepubliceerd via GitHub P
 - De bestaande workflow bouwt met Node.js 24, `npm ci` en `npm run build`.
 - `VITE_BASE_PATH` wordt gevuld vanuit de door GitHub Pages bepaalde `base_path`.
 - Alleen `dist/` wordt met `actions/upload-pages-artifact@v4` aangeboden.
-- `dist/404.html` ondersteunt directe navigatie naar client-side routes.
+- Sinds de SEO-uitbreiding heeft iedere geldige route een eigen `index.html`. `dist/404.html` is een afzonderlijke, niet-indexeerbare foutpagina en wordt niet meer gebruikt om geldige routes te laten laden.
+- De workflow voert de React-tests en statische SEO-/HTTP-controles uit vóór upload; een mislukte controle blokkeert publicatie. Zie [SEO-beheer](seo-beheer.md).
 - De workflow-YAML is lokaal geparset en de productiebuild voor het eigen domein is succesvol gegenereerd.
 - De daadwerkelijke Pages-publicatie wordt na push door GitHub Actions uitgevoerd en is lokaal niet te verifiëren.

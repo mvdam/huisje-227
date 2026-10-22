@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { publicAssetUrl } from "../utils/publicAsset";
+import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./AankomstVertrek.css";
 
 export default function AankomstVertrek() {
@@ -8,7 +8,7 @@ export default function AankomstVertrek() {
       {/* Hero */}
       <section
         className="aankomst-hero"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-12.jpeg") }}
+        style={{ ...heroBackground("images/slider/slider-12.jpeg"), }}
       >
         <div className="aankomst-hero-overlay" />
         <div className="aankomst-hero-content">
@@ -153,7 +153,7 @@ export default function AankomstVertrek() {
         <div className="aankomst-cta-overlay" />
         <div className="aankomst-cta-inner">
           <h2>Wil je reserveren?</h2>
-          <Link to="/reserveren" className="aankomst-btn-primary">
+          <Link to="/reserveren/" className="aankomst-btn-primary">
             Reserveer nu!
           </Link>
         </div>

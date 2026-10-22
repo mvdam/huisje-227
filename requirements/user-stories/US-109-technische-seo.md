@@ -31,4 +31,9 @@ Als eigenaar wil ik dat de technische SEO automatisch wordt gegenereerd en gecon
 
 ## Implementatiestatus
 
-- [ ] Geïmplementeerd en geverifieerd.
+- [x] Code geïmplementeerd en lokaal geverifieerd — 22 oktober 2026.
+- [ ] Externe validatie en controle na publicatie; Search Console en productievelddata staan open.
+
+## Implementatiebewijs
+
+Zie [SEO-requirement en verificatie](../19-seo-optimalisatie.md#implementatie-en-bewijs--22-oktober-2026), [beheerhandleiding](../seo-beheer.md) en [mobiel meetrapport](../../reports/seo/mobile-summary.md). Lokaal zijn statische HTML, metadata, schema, HTTP-statuscodes en clientnavigatie gecontroleerd. De volledige acceptatie blijft open voor productie-/externe controles; de status wordt daarom nog niet als volledig afgerond gemarkeerd.

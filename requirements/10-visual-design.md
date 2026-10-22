@@ -100,6 +100,8 @@ Photos shall depict the feature described by adjacent content, and gallery alter
 
 ## Approved Logo and Browser Identity
 
+De zelfstandige story voor deze merkherkenning is [US-111](user-stories/US-111-herkenbare-huisstijl.md).
+
 The selected logo is **option 2: mascot + holiday home + “Vakantie op de Bongerd / Huisje 227”**, clarified by the owner on 22 October 2026. The earlier serif option 1 is not used on the live website.
 
 | ID | Requirement | Source |

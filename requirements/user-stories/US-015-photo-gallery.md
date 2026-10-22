@@ -22,6 +22,9 @@
 - Section heading and any captions are in Dutch
 - All image alt text is descriptive and in Dutch
 
+- Autoplay also pauses while keyboard focus is inside the gallery. The “Bekijk alle foto’s” link opens `/fotos` (US-107).
+- Reduced-motion behavior follows [US-113](US-113-verminderde-beweging.md); full-size lightbox controls trap focus and return it on close.
+
 ## Related Requirements
 
 - [FR-026](../02-homepage.md) — Carousel with 33 images

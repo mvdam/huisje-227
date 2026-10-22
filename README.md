@@ -59,3 +59,10 @@ De pagina `/fotos` toont alle foto’s rechtstreeks uit `public/images/slider`, 
 De gekozen identiteit is optie 2 met de mascotte en het chalet. `public/images/branding/logo.png` wordt gebruikt in header/footer; het bijpassende mascottehoofd staat in alle favicons en app-iconen. De deelafbeelding staat in `public/images/branding/social-preview.png`.
 
 De bronbestanden en de gebruikte imagegen-prompt staan in `design/branding`. Exporteer na een bronwijziging de formaten met `swift scripts/export-branding.swift` en `python3 scripts/export-favicons.py` (de Swift-export vereist macOS/AppKit). Deze export is niet nodig voor een normale websitebuild: de openbare bestanden zijn al opgeslagen.
+
+
+## SEO en statische pagina’s
+
+`npm run build` maakt voor alle routes eigen HTML met inhoud, metadata en JSON-LD, plus `sitemap.xml`, `robots.txt` en een echte niet-indexeerbare foutpagina. `npm run test:seo` controleert de productie-output en HTTP-statuscodes; `npm run serve` biedt daarvoor een statische preview. `npm run audit:seo` gebruikt lokale Chrome voor mobiele browser-/Lighthouse-controles.
+
+Zie [SEO-beheer en Search Console](requirements/seo-beheer.md) en het [mobiele meetrapport](reports/seo/mobile-summary.md). Routegegevens staan centraal in `src/config/seo.ts`. Na wijzigen van foto’s kan `npm run images:optimize` (ImageMagick 7) de meegeleverde WebP-varianten vernieuwen; normale builds hebben dit hulpmiddel niet nodig. Inter en Poppins worden vanaf de eigen website geladen.

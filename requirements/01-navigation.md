@@ -19,12 +19,17 @@
 | FR-005 | The site logo shall link to the home route (`/`) and display the approved mascot/chalet logo (option 2), with accessible alternative text "Vakantie op de Bongerd" and a bounded responsive size | [Navigation.tsx](../src/components/Navigation.tsx) |
 | FR-006 | The navigation menu shall be consistent across all pages, using the same Dutch labels and link targets | [Navigation.tsx](../src/components/Navigation.tsx) |
 | FR-007 | "Aankomst & Vertrek" and "Tarieven & Voorwaarden" shall each link to their own dedicated React route | [Navigation.tsx](../src/components/Navigation.tsx) |
-
 | FR-008 | Every route navigation shall immediately reset the viewport to the top-left without animation, including browser back/forward and repeated navigation. Native history scroll restoration shall not restore an old scroll position | [ScrollToTop.tsx](../src/components/ScrollToTop.tsx) |
+
+| FR-009 | Een onbekend clientroutepad toont “Pagina niet gevonden”, behoudt navigatie en footer en krijgt een bijpassende client-paginatitel. HTTP-status en indexeerbaarheid vallen onder FR-SEO-005 | [US-112](user-stories/US-112-onbekende-pagina.md) |
+
+## Aanvullende user story
+
+[US-112: Een onbekende pagina herkennen](user-stories/US-112-onbekende-pagina.md) beschrijft de huidige clientroute-fallback.
 
 ## Observations
 
-- Sub-pages still use the original English template navigation labels. See `09-template-cleanup.md` FR-TC-001.
+- Alle acht publieke routes gebruiken dezelfde Nederlandse navigatie; onbekende routes tonen de React-foutmelding. Zie US-112 voor de begrenzing ten opzichte van HTTP/SEO.
 - "Aankomst & Vertrek" and "Tarieven & Voorwaarden" are implemented as separate React routes.
 
 ## Uitbreiding: fotopagina

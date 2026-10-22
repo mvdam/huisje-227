@@ -2,9 +2,9 @@
 
 ## Status en doel
 
-Geaccepteerde requirement; implementatie en verificatie staan open. Doel is dat zoekmachines de pagina’s correct kunnen vinden, lezen en onderscheiden en dat bezoekers relevante zoek- en deelvoorbeelden zien. Een hogere positie of opname in zoekresultaten wordt niet gegarandeerd.
+De code is geïmplementeerd en lokaal gecontroleerd op 22 oktober 2026. Externe validatie, live HTTP-/indexatiecontrole en Search Console volgen na publicatie; veldmetingen vereisen voldoende productiegebruik. Doel is dat zoekmachines de pagina’s correct kunnen vinden, lezen en onderscheiden en dat bezoekers relevante zoek- en deelvoorbeelden zien. Een hogere positie of opname in zoekresultaten wordt niet gegarandeerd.
 
-De bestaande React/Vite-site heeft al routegebonden titels, beschrijvingen, canonicals en Open Graph-afbeeldingen. Deze requirement borgt die basis en vult ontbrekende technische SEO aan. De pagina’s moeten geschikt blijven voor statische hosting via GitHub Pages; een backend is hiervoor niet vereist.
+De React/Vite-build rendert nu iedere route naar eigen statische HTML met routegebonden titels, beschrijvingen, canonicals, social-cardvelden en JSON-LD. Sitemap en robots.txt worden uit de centrale configuratie gegenereerd. De pagina’s moeten geschikt blijven voor statische hosting via GitHub Pages; een backend is hiervoor niet vereist.
 
 ## User stories
 
@@ -44,13 +44,15 @@ Alle publieke routes: `/`, `/het-huisje`, `/het-park`, `/aankomst-vertrek`, `/ta
 
 ## Acceptatiechecklist
 
-- [ ] Alle acht routes voldoen aan de metadata-, inhouds- en linkeisen in de initiële HTML.
-- [ ] Canonicals, sitemap en robots.txt zijn gegenereerd uit consistente productiegegevens.
-- [ ] Geldige directe routes geven 200 en onbekende routes 404; queryvarianten verwijzen naar de voorkeurs-URL.
-- [ ] Lokale informatie en JSON-LD komen overeen met de website; verhuurder en park zijn correct onderscheiden.
-- [ ] Afbeeldingen, mobiele leesbaarheid en bestaande interacties zijn gecontroleerd.
-- [ ] Automatische tests, productiebuild, metadata-/schema-validatie en prestatiemetingen zijn vastgelegd.
-- [ ] Search Console-handleiding is aanwezig; eventuele externe configuratie is afzonderlijk als uitgevoerd of open gerapporteerd.
+- [x] Alle acht routes voldoen aan de metadata-, inhouds- en linkeisen in de initiële HTML.
+- [x] Canonicals, sitemap en robots.txt zijn gegenereerd uit consistente productiegegevens.
+- [x] Op de lokale statische server geven geldige directe routes 200 en onbekende routes 404; queryvarianten verwijzen naar de voorkeurs-URL. Ook onder `/preview/` gecontroleerd.
+- [ ] Dezelfde statuscodes en canonicals na deployment op de publieke hosting controleren.
+- [x] Lokale informatie en JSON-LD komen overeen met de website; verhuurder en park zijn correct onderscheiden.
+- [x] Afbeeldingen, mobiele leesbaarheid en bestaande interacties zijn gecontroleerd.
+- [x] Automatische tests, productiebuild, lokale metadata-/Schema.org-validatie en mobiele labmetingen zijn vastgelegd.
+- [ ] Externe Schema.org-/Google-validatie op de gepubliceerde URL vastleggen.
+- [x] Search Console-handleiding is aanwezig; eventuele externe configuratie is afzonderlijk als uitgevoerd of open gerapporteerd.
 
 ## Afbakening
 
@@ -72,3 +74,16 @@ Geraadpleegd op 22 oktober 2026:
 - [Canonical URL’s](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - [Web Vitals](https://web.dev/articles/vitals)
 - [Google VacationRental: voorwaarden en structured data](https://developers.google.com/search/docs/appearance/structured-data/vacation-rental)
+
+
+## Implementatie en bewijs — 22 oktober 2026
+
+- [Beheerhandleiding](seo-beheer.md): build, publicatiecontrole, schema, afbeeldingen, lettertypen, Search Console en reproduceerbare metingen.
+- [Mobiele meting](../reports/seo/mobile-summary.md): Lighthouse 13.5.0, Chrome 156.0.8078.48, mobile simulated throttling, vier routes. SEO en accessibility alle vier 100; performance 82–91. LCP in deze labrun 3,30–4,67 seconden: boven de veldstreefwaarde, daarom geen claim dat Core Web Vitals op productie al slagen. CLS 0,000–0,006; geen INP-veldmeting beschikbaar.
+- `npm test -- --reporter=dot`: 9 testbestanden, 66 tests geslaagd.
+- `npm run test:seo`: 4 checks geslaagd, inclusief alle acht statische routes, lokale Schema.org-typen/domeinen/ranges, negatieve schematests en HTTP 200/301/404. Dezelfde suite slaagt voor een `/preview/`-build.
+- Browsercontrole op 402×874: alle acht routes met en zonder JavaScript, actieve navigatie, geen horizontale overloop, clientmetadata/JSON-LD-vervanging en scrollreset. Visuele screenshots voor Home, huisje, foto’s en reserveren vastgelegd; dit is geen fysieke iPhone-test.
+- Origins, paden en metadata komen uit `src/config/site.ts` en `src/config/seo.ts`. De productiebuild bevat één HTML-document per route en een aparte niet-indexeerbare 404; de workflow behoudt die bestanden.
+- WebP-varianten, gereserveerde afbeeldingsafmetingen, lazy loading, gerichte hero-preloads, lokale Inter/Poppins-fonts en een gecorrigeerde koppenhiërarchie beperken laadtijd en layoutverschuivingen.
+
+De automatische goedkeuringscontrole weigerde het uploaden van volledige HTML naar de externe validator wegens mogelijk aanwezige contactgegevens. Er is geen HTML geüpload. Als veilig alternatief valideert de testsuite lokaal tegen de gedownloade officiële Schema.org-vocabulaire. De externe Google-/Schema.org-controle op de publieke URL en Search Console-acties staan expliciet open tot na publicatie; er is niet gedeployed en er zijn geen externe accounts gewijzigd.

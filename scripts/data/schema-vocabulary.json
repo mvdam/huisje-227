@@ -1,0 +1,686 @@
+{
+  "source": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+  "retrieved": "2026-10-22",
+  "terms": {
+    "WebSite": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "CreativeWork"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "CreativeWork": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Thing": {
+      "kind": "rdfs:Class",
+      "parents": [],
+      "domains": [],
+      "ranges": []
+    },
+    "url": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Thing"
+      ],
+      "ranges": [
+        "URL"
+      ]
+    },
+    "URL": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Text"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Text": {
+      "kind": [
+        "rdfs:Class",
+        "schema:DataType"
+      ],
+      "parents": [],
+      "domains": [],
+      "ranges": []
+    },
+    "name": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Thing"
+      ],
+      "ranges": [
+        "Text"
+      ]
+    },
+    "inLanguage": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "BroadcastService",
+        "CommunicateAction",
+        "CreativeWork",
+        "Event",
+        "LinkRole",
+        "PronounceableText",
+        "WriteAction"
+      ],
+      "ranges": [
+        "Language",
+        "Text"
+      ]
+    },
+    "BroadcastService": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Service"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Service": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Intangible": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "CommunicateAction": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "InteractAction"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "InteractAction": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Action"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Action": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Event": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "LinkRole": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Role"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Role": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "PronounceableText": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Text"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "WriteAction": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "CreateAction"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "CreateAction": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Action"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Language": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "VacationRental": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "LodgingBusiness"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "LodgingBusiness": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "LocalBusiness"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "LocalBusiness": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Organization",
+        "Place"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Organization": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Place": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "description": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Thing"
+      ],
+      "ranges": [
+        "Text",
+        "TextObject"
+      ]
+    },
+    "TextObject": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "MediaObject"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "MediaObject": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "CreativeWork"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "image": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Thing"
+      ],
+      "ranges": [
+        "ImageObject",
+        "URL"
+      ]
+    },
+    "ImageObject": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "MediaObject"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "address": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "GeoCoordinates",
+        "GeoShape",
+        "Organization",
+        "Person",
+        "Place"
+      ],
+      "ranges": [
+        "PostalAddress",
+        "Text"
+      ]
+    },
+    "GeoCoordinates": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "StructuredValue"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "StructuredValue": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "GeoShape": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "StructuredValue"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Person": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Thing"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "PostalAddress": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "ContactPoint"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "ContactPoint": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "StructuredValue"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "streetAddress": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "PostalAddress"
+      ],
+      "ranges": [
+        "Text"
+      ]
+    },
+    "postalCode": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "DefinedRegion",
+        "GeoCoordinates",
+        "GeoShape",
+        "PostalAddress"
+      ],
+      "ranges": [
+        "Text"
+      ]
+    },
+    "DefinedRegion": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Place",
+        "StructuredValue"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "addressLocality": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "PostalAddress"
+      ],
+      "ranges": [
+        "Text"
+      ]
+    },
+    "addressRegion": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "DefinedRegion",
+        "PostalAddress"
+      ],
+      "ranges": [
+        "AdministrativeArea",
+        "Text"
+      ]
+    },
+    "AdministrativeArea": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Place"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "addressCountry": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "DefinedRegion",
+        "GeoCoordinates",
+        "GeoShape",
+        "PostalAddress"
+      ],
+      "ranges": [
+        "Country",
+        "Text"
+      ]
+    },
+    "Country": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "cmns-ge:GeopoliticalEntity",
+        "AdministrativeArea"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "cmns-ge:GeopoliticalEntity": {
+      "kind": "rdfs:Class",
+      "parents": [],
+      "domains": [],
+      "ranges": []
+    },
+    "containsPlace": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Place"
+      ],
+      "ranges": [
+        "Place"
+      ]
+    },
+    "Accommodation": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Place"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "numberOfBedrooms": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Accommodation",
+        "ApartmentComplex",
+        "FloorPlan"
+      ],
+      "ranges": [
+        "Number",
+        "QuantitativeValue"
+      ]
+    },
+    "ApartmentComplex": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Residence"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Residence": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Place"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "FloorPlan": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "Number": {
+      "kind": [
+        "rdfs:Class",
+        "schema:DataType"
+      ],
+      "parents": [],
+      "domains": [],
+      "ranges": []
+    },
+    "QuantitativeValue": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "StructuredValue"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "numberOfBathroomsTotal": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Accommodation",
+        "FloorPlan"
+      ],
+      "ranges": [
+        "Integer"
+      ]
+    },
+    "Integer": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Number"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "telephone": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "ContactPoint",
+        "Organization",
+        "Person",
+        "Place"
+      ],
+      "ranges": [
+        "Text"
+      ]
+    },
+    "email": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "ContactPoint",
+        "Organization",
+        "Person"
+      ],
+      "ranges": [
+        "Text"
+      ]
+    },
+    "WebPage": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "CreativeWork"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "isPartOf": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "CreativeWork"
+      ],
+      "ranges": [
+        "CreativeWork",
+        "URL"
+      ]
+    },
+    "about": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "Certification",
+        "CommunicateAction",
+        "CreativeWork",
+        "DefinedTerm",
+        "DefinedTermSet",
+        "Event"
+      ],
+      "ranges": [
+        "Thing"
+      ]
+    },
+    "Certification": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "fibo-fnd-arr-doc:Certificate",
+        "CreativeWork"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "fibo-fnd-arr-doc:Certificate": {
+      "kind": "rdfs:Class",
+      "parents": [],
+      "domains": [],
+      "ranges": []
+    },
+    "DefinedTerm": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "DefinedTermSet": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "CreativeWork"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "breadcrumb": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "WebPage"
+      ],
+      "ranges": [
+        "BreadcrumbList",
+        "Text"
+      ]
+    },
+    "BreadcrumbList": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "ItemList"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "ItemList": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "itemListElement": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "ItemList"
+      ],
+      "ranges": [
+        "ListItem",
+        "Text",
+        "Thing"
+      ]
+    },
+    "ListItem": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    },
+    "position": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "CreativeWork",
+        "ListItem"
+      ],
+      "ranges": [
+        "Integer",
+        "Text"
+      ]
+    },
+    "item": {
+      "kind": "rdf:Property",
+      "parents": [],
+      "domains": [
+        "DataFeedItem",
+        "ListItem"
+      ],
+      "ranges": [
+        "Thing"
+      ]
+    },
+    "DataFeedItem": {
+      "kind": "rdfs:Class",
+      "parents": [
+        "Intangible"
+      ],
+      "domains": [],
+      "ranges": []
+    }
+  }
+}

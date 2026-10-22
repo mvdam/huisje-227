@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { publicAssetUrl } from "../utils/publicAsset";
+import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./HetPark.css";
 
 export default function HetPark() {
@@ -8,7 +8,7 @@ export default function HetPark() {
       {/* 1. Hero */}
       <section
         className="park-hero"
-        style={{ backgroundImage: publicAssetUrl("images/slider/slider-25.jpeg") }}
+        style={{ ...heroBackground("images/slider/slider-25.jpeg"), }}
       >
         <div className="park-hero-overlay" />
         <div className="park-hero-content">
@@ -285,7 +285,7 @@ export default function HetPark() {
         <div className="park-cta-overlay" />
         <div className="park-cta-inner">
           <h2>Wil je meer weten over het park?</h2>
-          <Link to="/reserveren" className="park-btn-primary">
+          <Link to="/reserveren/" className="park-btn-primary">
             Reserveer nu!
           </Link>
         </div>

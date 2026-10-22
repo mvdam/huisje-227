@@ -29,6 +29,9 @@ focus_track: "quality"
 - The message preserves Dutch accents, special characters and line breaks through URL encoding.
 - No backend or messaging API credentials are required.
 
+- The message explicitly states whether final cleaning was selected; the current total includes its one-time €50 fee only when selected, and excludes the refundable deposit.
+- After editing form fields, the previously prepared WhatsApp link is cleared so the visitor prepares a fresh message; a fallback “Open WhatsApp” link is available after preparing a request.
+
 ## Related Requirements
 
 [WhatsApp form submission](../17-whatsapp-form-submission.md), [US-060](US-060-reservation-form.md).

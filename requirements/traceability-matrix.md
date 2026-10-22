@@ -1,6 +1,6 @@
 # Requirements Traceability
 
-This matrix tracks central reservation data and pricing. Existing feature areas retain their requirement-to-story links in their own documents.
+This matrix records cross-feature links. A complete inventory of current routes, shared features and their user stories is available in the [story coverage audit](user-story-coverage-2026-10-22.md). Existing feature areas retain their detailed requirement-to-story links.
 
 | Requirement | User story | Behavior |
 | --- | --- | --- |
@@ -25,4 +25,8 @@ This matrix tracks central reservation data and pricing. Existing feature areas 
 | [FR-PHOTO-001–010](18-fotos-pagina.md) | [US-107](user-stories/US-107-fotos-pagina.md) | Aparte fotopagina met mapgestuurde slider, mobiele/toegankelijke bediening en navigatielink |
 | [FR-VD-044/045](10-visual-design.md) | [US-092](user-stories/US-092-holiday-vibe.md), [US-095](user-stories/US-095-color-contrast.md) | Shared heading typography, spacing and accessible colors across all pages |
 | [FR-VD-050–052](10-visual-design.md) | [US-001](user-stories/US-001-site-navigation.md), [US-070](user-stories/US-070-footer-contact.md), [US-092](user-stories/US-092-holiday-vibe.md) | Approved mascot logo, matching browser/app icons and social preview |
-| [FR-SEO-001–014 / NFR-SEO-001–003](19-seo-optimalisatie.md) | [US-108](user-stories/US-108-seo-vindbaarheid.md), [US-109](user-stories/US-109-technische-seo.md) | Geplande vindbaarheid, statisch uitleesbare route-inhoud, sitemap/canonicals, lokale/schema-informatie en meetbare SEO-controles |
+| [FR-SEO-001–014 / NFR-SEO-001–003](19-seo-optimalisatie.md) | [US-108](user-stories/US-108-seo-vindbaarheid.md), [US-109](user-stories/US-109-technische-seo.md) | Statische route-inhoud, sitemap/canonicals, lokale/schema-informatie en automatische SEO-/HTTP-controles geïmplementeerd; externe/live verificatie blijft open |
+| [FR-HOME-DATE-001–003](02-homepage.md) | [US-110](user-stories/US-110-availability-date-selection.md), [US-013](user-stories/US-013-check-availability.md) | Homepage minima follow the first future free period; checkout moves with arrival and invalid checkout is cleared; empty availability disables the checker |
+| [FR-VD-050–052](10-visual-design.md) | [US-111](user-stories/US-111-herkenbare-huisstijl.md) | Recognizable mascot branding across header, responsive footer, favicons/app icons and existing client social metadata |
+| [FR-009](01-navigation.md) | [US-112](user-stories/US-112-onbekende-pagina.md) | Dutch client-side unknown-page heading, shared navigation and matching client title; HTTP SEO behavior remains planned |
+| [FR-A-026](11-accessibility.md), [FR-013](02-homepage.md) | [US-113](user-stories/US-113-verminderde-beweging.md) | Reduced-motion preference stops homepage parallax/autoplay and keeps content visible and manually operable |

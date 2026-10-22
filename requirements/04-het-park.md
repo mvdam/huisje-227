@@ -18,10 +18,6 @@
 | FR-065 | ✅ Fietsverhuur shall include a pricing table: Unisex Fiets €15/dag, E-Bike €32,50/dag, E-bakfiets €47,50/dag, Kinderfiets €10, Bolderkar €7,50, Kinderzitje €3,50                                                                                                                                                                                                                         | [park-facilities.md](../website-content/park-facilities.md) |
 | FR-066 | ✅ The Animatie section shall mention the Bongerd-app (iPhone and Android) for activity schedules and sign-ups                                                                                                                                                                                                                                                                             | [park-facilities.md](../website-content/park-facilities.md) |
 
-## Observations
+## Actuele dekking
 
-- This page is completely unmodified from the template. It shows English blog posts ("Travel Hacks to Make Your Flight More Comfortable", "5 Job Types That Allow You To Earn As You Travel The World", "30 Great Ideas On Gifts For Travelers") with lorem ipsum descriptions.
-- All dates show "February 26, 2018".
-- Content should be sourced from `website-content/park-facilities.md`, which provides comprehensive facility details including pricing for Adventure Golf, Fietsverhuur, and Pumptrack equipment rental.
-- The park's general description emphasizes focus on children up to 11 years and their (grand)parents.
-- Park address: Bongerdlaan 3, 1747 CA Tuitjenhorn, Noord-Holland.
+De huidige React-pagina toont Nederlandse parkfaciliteiten uit de inhoudsbronnen, inclusief verhuurprijzen, en geen Engelse templateblogposts of paginering. Zie [US-030](user-stories/US-030-park-information.md) en de [user-storyinventaris](user-story-coverage-2026-10-22.md). De eerdere template-observaties zijn historisch en gelden niet voor de huidige pagina.

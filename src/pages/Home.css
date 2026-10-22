@@ -64,8 +64,8 @@
 }
 
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 1000ms ease,
     transform 1000ms ease;
@@ -489,7 +489,7 @@
   gap: 0.75rem;
 }
 
-.home-tab-column h4 {
+.home-tab-column h3 {
   display: table;
   justify-self: start;
   max-width: 100%;

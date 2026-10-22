@@ -1,3 +1,4 @@
+import OptimizedImage from "./OptimizedImage";
 import { Link } from "react-router-dom";
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from "../config/site";
 import { publicAsset } from "../utils/publicAsset";
@@ -9,13 +10,13 @@ function Footer() {
       <div className="footer-inner">
         <div className="footer-grid">
           <div>
-            <h3 className="footer-heading">Contact</h3>
+            <h2 className="footer-heading">Contact</h2>
             <p>Locatienr. 227</p>
             <p>Bongerdlaan 3</p>
             <p>1747 CA Tuitjenhorn</p>
             <p>Noord-Holland</p>
             <p>
-              <a href="tel:0031226391481">022-6391481</a>
+              Parkreceptie: <a href="tel:0031226391481">022-6391481</a>
             </p>
             <p>
               <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
@@ -23,22 +24,22 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="footer-heading">Snelle links</h3>
+            <h2 className="footer-heading">Snelle links</h2>
             <ul className="footer-links">
               <li>
-                <Link to="/het-huisje">Het huisje</Link>
+                <Link to="/het-huisje/">Het huisje</Link>
               </li>
               <li>
-                <Link to="/het-park">Het Park</Link>
+                <Link to="/het-park/">Het Park</Link>
               </li>
               <li>
-                <Link to="/tarieven">Tarieven &amp; Voorwaarden</Link>
+                <Link to="/tarieven/">Tarieven &amp; Voorwaarden</Link>
               </li>
               <li>
-                <Link to="/reserveren">Reserveren</Link>
+                <Link to="/reserveren/">Reserveren</Link>
               </li>
               <li>
-                <Link to="/contact">Contact</Link>
+                <Link to="/contact/">Contact</Link>
               </li>
             </ul>
           </div>
@@ -46,7 +47,7 @@ function Footer() {
         </div>
 
         <div className="footer-brand-row">
-          <img className="footer-brand" src={publicAsset("images/branding/logo.png")} alt={SITE_NAME} width="880" height="440" />
+          <OptimizedImage sizes="260px" className="footer-brand" src={publicAsset("images/branding/logo.png")} alt={SITE_NAME} width="880" height="440" />
         </div>
 
         <div className="footer-bottom">

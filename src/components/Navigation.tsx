@@ -1,5 +1,7 @@
+import OptimizedImage from "./OptimizedImage";
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { routeHref, normalizedPath } from "../config/seo";
 import { SITE_NAME } from "../config/site";
 import { publicAsset } from "../utils/publicAsset";
 import "./Navigation.css";
@@ -16,6 +18,7 @@ const navItems = [
 ];
 
 export default function Navigation() {
+  const currentPath = normalizedPath(useLocation().pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -36,13 +39,13 @@ export default function Navigation() {
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <div className="header-inner">
-        <NavLink
+        <Link
           to="/"
           className="site-logo"
           onClick={() => setMenuOpen(false)}
         >
-          <img src={publicAsset("images/branding/logo.png")} alt={SITE_NAME} width="880" height="440" />
-        </NavLink>
+          <OptimizedImage loading="eager" sizes="200px" src={publicAsset("images/branding/logo.png")} alt={SITE_NAME} width="880" height="440" />
+        </Link>
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -63,14 +66,14 @@ export default function Navigation() {
           <ul>
             {navItems.map(({ to, label }) => (
               <li key={to}>
-                <NavLink
-                  to={to}
-                  end={to === "/"}
+                <Link
+                  to={routeHref(to)}
                   onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) => (isActive ? "active" : "")}
+                  className={currentPath === to ? "active" : ""}
+                  aria-current={currentPath === to ? "page" : undefined}
                 >
                   {label}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>

@@ -13,7 +13,7 @@ import {
 } from "../data/reservations";
 import WhatsAppHandoff from "../components/WhatsAppHandoff";
 import { bookingMessage, whatsappUrl, openWhatsApp } from "../utils/whatsapp";
-import { publicAssetUrl } from "../utils/publicAsset";
+import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./Reserveren.css";
 import { formatPrice, getStayPrice, FINAL_CLEANING_FEE } from "../data/pricing";
 
@@ -116,7 +116,7 @@ export default function Reserveren() {
       <section
         className="reserveren-hero"
         style={{
-          backgroundImage: publicAssetUrl("images/slider/slider-3.jpeg"),
+          ...heroBackground("images/slider/slider-3.jpeg"),
         }}
       >
         <div className="reserveren-hero-overlay" />
@@ -443,7 +443,7 @@ export default function Reserveren() {
         <div className="reserveren-cta-overlay" />
         <div className="reserveren-cta-inner">
           <h2>Liever eerst even kijken?</h2>
-          <Link to="/het-huisje" className="reserveren-btn-primary">
+          <Link to="/het-huisje/" className="reserveren-btn-primary">
             Bekijk het huisje
           </Link>
         </div>

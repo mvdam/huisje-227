@@ -23,8 +23,8 @@ function fillContact() {
 function renderBooking() {
   render(<MemoryRouter><Reserveren /></MemoryRouter>);
   fillContact();
-  change("Aankomst", "2027-07-17");
-  change("Vertrek", "2027-07-24");
+  change("Aankomst", "2027-07-31");
+  change("Vertrek", "2027-08-07");
 }
 function openedMessage(): string {
   expect(window.open).toHaveBeenCalledTimes(1);
@@ -53,7 +53,7 @@ test("contact opens the correct recipient with intact details and encoded specia
   expect(screen.getByRole("status")).toHaveTextContent("druk daar op Verzenden");
   expect(screen.getByRole("link", { name: "Open WhatsApp" })).toHaveAttribute("href", String(vi.mocked(window.open).mock.calls[0][0]));
   expect(screen.getByLabelText("Bericht")).toHaveValue(message);
-  expect(screen.getByRole("link", { name: "0651190382" })).toHaveAttribute("href", "tel:0031651190382");
+  expect(screen.getByRole("link", { name: "06 5119 0382" })).toHaveAttribute("href", "tel:+31651190382");
   expect(screen.getByRole("link", { name: "vakantieopdebongerd@proton.me" })).toBeInTheDocument();
   change("Bericht", "Nieuwe vraag");
   expect(screen.queryByRole("link", { name: "Open WhatsApp" })).not.toBeInTheDocument();
@@ -81,7 +81,7 @@ test("booking includes current form values, seasonal price and conditions withou
   for (const text of ["Reserveringsaanvraag vakantiehuis 227", "Naam: Zoë & René", "Telefoon: 0612345678", "E-mail: zoe@example.com", "Aankomst: 2027-09-11", "Vertrek: 2027-09-18", "Volwassenen: 1", "Kinderen: 2", "Baby’s: 1", "Aantal nachten: 7", "1.125", "€300", "Eindschoonmaak: Nee", "Graag een bedje & informatie.\nDank je!"]) {
     expect(message).toContain(text);
   }
-  expect(message).not.toContain("2027-07-17");
+  expect(message).not.toContain("2027-07-31");
   expect(screen.getByLabelText("Naam")).toHaveValue("Zoë & René");
   expect(screen.getByLabelText("Aankomst")).toHaveValue("2027-09-11");
   expect(screen.getByText(/geen verzending of boeking bevestigd/)).toBeInTheDocument();
@@ -90,11 +90,11 @@ test("booking includes current form values, seasonal price and conditions withou
 
 test("calendar selection is used in the booking message, including default guest counts and optional comments", () => {
   renderBooking();
-  fireEvent.click(screen.getByRole("button", { name: /24 jul.*31 jul/ }));
+  fireEvent.click(screen.getByRole("button", { name: /14 aug.*21 aug/ }));
   fireEvent.click(screen.getByRole("button", { name: "Aanvragen via WhatsApp" }));
   const message = openedMessage();
-  expect(message).toContain("Aankomst: 2027-07-24");
-  expect(message).toContain("Vertrek: 2027-07-31");
+  expect(message).toContain("Aankomst: 2027-08-14");
+  expect(message).toContain("Vertrek: 2027-08-21");
   expect(message).toContain("1.500");
   expect(message).toContain("Volwassenen: 2");
   expect(message).toContain("Kinderen: 0");

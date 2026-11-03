@@ -21,7 +21,7 @@
 - Date fields use accessible native or React date controls, prevent departure before arrival and use ISO dates internally
 - Adults and children selects have actual form values
 - The submit button reads “Aanvragen via WhatsApp”
-- After validation, the form opens a prefilled WhatsApp booking request to Martin at `0651190382`, including the selected dates and rental total; the visitor presses Send in WhatsApp.
+- After validation, the form opens a prefilled WhatsApp booking request to Martin at `06 5119 0382`, including the selected dates and rental total; the visitor presses Send in WhatsApp.
 - The UI explains that the visitor sends the prepared message in WhatsApp. Opening WhatsApp shall never claim delivery or confirmed booking.
 - Real property contact information is displayed alongside the form
 

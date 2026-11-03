@@ -5,14 +5,14 @@ Bijna is het zover; de zomervakantie! Wat leuk dat jullie in ons chalet willen v
 Gegevens camping
 Adres: Bongerdlaan 3, 1747 CA Tuitjenhorn
 Website: https://bongerd.nl/
-Telefoonnr.: 022-6391481
+Telefoonnr.: 0226 391 481
 Tip: download ook de app voor de activiteiten en de openingstijden! Capfun de Bongerd.
 
 Aankomstinformatie
 Aankomst is op zaterdag na 12:00. Als we zelf niet bij de aankomst aanwezig zijn kan het sleutelkastje aan de schuur geopend worden met code 0512.
 
 Eén auto kan achter de slagboom geparkeerd worden. Toets de code 310014 in en druk op ENT.
-Mocht de slagboom niet open willen dan kan je naar de receptie bellen: 022-6391481. Geef het chaletnummer door en dan wordt er open gedaan. (227)
+Mocht de slagboom niet open willen dan kan je naar de receptie bellen: 0226 391 481. Geef het chaletnummer door en dan wordt er open gedaan. (227)
 
 Bedlinnen en keukenlinnen graag zelf meenemen. Dekbedden en kussens zijn aanwezig. Er staat één campingbedje met dik matras. Onderlaken graag zelf meenemen.
 
@@ -39,5 +39,5 @@ Dit moeten we doorgeven bij de receptie i.v.m. de verhuurvoorwaarden (we mogen m
 Er ligt een schriftje in het huisje met praktische informatie.
 
 Mocht je nog vragen hebben dan kun je ons bereiken op het volgende nummers:
-Nikki: 0653308199
-Martin: 0651190382
+Nikki: 06 5330 8199
+Martin: 06 5119 0382

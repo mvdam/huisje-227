@@ -1,5 +1,5 @@
 import { publicAssetUrl } from "../utils/publicAsset";
-import { SITE_AUTHOR, SITE_EMAIL, SITE_NAME, SITE_URL } from "./site";
+import { SITE_AUTHOR, SITE_EMAIL, SITE_NAME, SITE_PHONES, SITE_URL } from "./site";
 
 const DEFAULT_METADATA = {
   title: SITE_NAME,
@@ -89,7 +89,7 @@ export function structuredData(path: string, base = import.meta.env.BASE_URL) {
         address: { "@type": "PostalAddress", streetAddress: "Bongerdlaan 3, locatienr. 227", postalCode: "1747 CA", addressLocality: "Tuitjenhorn", addressRegion: "Noord-Holland", addressCountry: "NL" },
         containsPlace: { "@type": "Accommodation", numberOfBedrooms: 2, numberOfBathroomsTotal: 1 },
         // This is the private owner contact, not park reception.
-        telephone: "+31651190382", email: SITE_EMAIL,
+        telephone: SITE_PHONES.martin.international, email: SITE_EMAIL,
       },
       { "@type": "WebPage", "@id": `${url}#webpage`, url, name: routeMetadata(clean).title,
         description: routeMetadata(clean).description, inLanguage: "nl-NL",

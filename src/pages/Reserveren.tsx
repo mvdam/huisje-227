@@ -1,3 +1,4 @@
+import PhoneLink from "../components/PhoneLink";
 import { SITE_EMAIL } from "../config/site";
 import { useState, FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -417,13 +418,13 @@ export default function Reserveren() {
             </address>
             <ul className="reserveren-details-links">
               <li>
-                Park: <a href="tel:0031226391481">022-6391481</a>
+                Park: <PhoneLink contact="park" />
               </li>
               <li>
-                Nikki: <a href="tel:0031653308199">0653308199</a>
+                Nikki: <PhoneLink contact="nikki" />
               </li>
               <li>
-                Martin: <a href="tel:0031651190382">0651190382</a>
+                Martin: <PhoneLink contact="martin" />
               </li>
               <li>
                 E-mail: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>

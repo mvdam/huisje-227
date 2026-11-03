@@ -20,7 +20,7 @@ focus_track: "quality"
 
 ## Acceptance Criteria
 
-- The recipient is Martin at 0651190382, using wa.me/31651190382.
+- The recipient is Martin at 06 5119 0382, using wa.me/31651190382.
 - The button reads “Verstuur via WhatsApp”.
 - A valid contact form produces a Dutch inquiry with name, email and message, plus phone if supplied. Phone is optional; leaving it blank does not block the handoff. Missing required fields or an invalid email prevent opening WhatsApp.
 - The visitor reviews the message and presses Send in WhatsApp; the website never claims the message was delivered.

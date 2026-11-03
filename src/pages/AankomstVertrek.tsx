@@ -1,3 +1,4 @@
+import PhoneLink from "../components/PhoneLink";
 import { Link } from "react-router-dom";
 import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./AankomstVertrek.css";
@@ -65,7 +66,7 @@ export default function AankomstVertrek() {
               </li>
               <li>
                 <strong>Telefoonnr.:</strong>{" "}
-                <a href="tel:0226391481">022-6391481</a>
+                <PhoneLink contact="park" />
               </li>
             </ul>
             <p>
@@ -86,7 +87,7 @@ export default function AankomstVertrek() {
               Eén auto kan achter de slagboom geparkeerd worden. Gebruik de
               slagboomcode uit de boekingsbevestiging en druk op ENT. Mocht de
               slagboom niet opengaan, bel dan de receptie:{" "}
-              <a href="tel:0226391481">022-6391481</a>. Geef het chaletnummer
+              <PhoneLink contact="park" />. Geef het chaletnummer
               door en dan wordt er open gedaan. (227)
             </p>
           </div>

@@ -15,12 +15,14 @@
 ## Acceptance Criteria
 
 - The real property address is displayed: Bongerdlaan 3, locatienr. 227, 1747 CA Tuitjenhorn
-- The park phone number is displayed: 022-6391481
-- Contact persons are listed with phone numbers: Nikki (0653308199) and Martin (0651190382)
+- The park phone number is displayed: 0226 391 481
+- Contact persons are listed with phone numbers: Nikki (06 5330 8199) and Martin (06 5119 0382)
 - `vakantieopdebongerd@proton.me` is displayed with a matching `mailto:` link, using the shared `SITE_EMAIL` configuration
 - An OpenStreetMap embed shows the park location (Bongerdlaan 3, Tuitjenhorn)
 - All labels and headings are in Dutch
 - No template placeholder data is shown
+
+- Contact numbers use shared `SITE_PHONES` values and consistently spaced Dutch display text across all pages and the footer; phone links use international `tel:+31…` values. WhatsApp and JSON-LD derive their machine-readable numbers from the same configuration.
 
 ## Related Requirements
 

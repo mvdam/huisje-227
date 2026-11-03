@@ -18,7 +18,7 @@
 - Telefoon is optional and marked as such; Naam, E-mail and Bericht remain required. A blank phone field is omitted from the WhatsApp message.
 - All labels are in Dutch
 - The submit button reads “Verstuur via WhatsApp”
-- After validation, the form opens a prefilled WhatsApp inquiry to Martin at `0651190382`; the visitor presses Send in WhatsApp.
+- After validation, the form opens a prefilled WhatsApp inquiry to Martin at `06 5119 0382`; the visitor presses Send in WhatsApp.
 - The UI explains that the visitor sends the prepared message in WhatsApp. Opening WhatsApp shall never claim delivery.
 
 ## Related Requirements

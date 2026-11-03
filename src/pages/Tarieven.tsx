@@ -1,3 +1,4 @@
+import PhoneLink from "../components/PhoneLink";
 import { Link } from "react-router-dom";
 import { heroBackground, publicAssetUrl } from "../utils/publicAsset";
 import "./Tarieven.css";
@@ -85,10 +86,10 @@ export default function Tarieven() {
               nummers:
             </p>
             <p className="tarieven-contact-item">
-              Nikki: <a href="tel:0653308199">0653308199</a>
+              Nikki: <PhoneLink contact="nikki" />
             </p>
             <p className="tarieven-contact-item">
-              Martin: <a href="tel:0651190382">0651190382</a>
+              Martin: <PhoneLink contact="martin" />
             </p>
           </div>
         </div>

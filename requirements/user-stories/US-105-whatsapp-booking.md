@@ -20,7 +20,7 @@ focus_track: "quality"
 
 ## Acceptance Criteria
 
-- The recipient is Martin at 0651190382, using wa.me/31651190382.
+- The recipient is Martin at 06 5119 0382, using wa.me/31651190382.
 - The button reads “Aanvragen via WhatsApp”.
 - A valid available selection produces a Dutch booking request with all guest/contact details, dates, guest counts, total rental price, nights and optional comments.
 - Changing dates updates the dates and price included in the message. Invalid/conflicting dates or missing availability/pricing prevent opening WhatsApp.

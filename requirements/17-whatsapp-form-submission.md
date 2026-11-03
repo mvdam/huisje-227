@@ -13,7 +13,7 @@ Implemented for contact and booking requests. Both forms validate locally and op
 
 | ID | Requirement | Story |
 | --- | --- | --- |
-| FR-WA-001 | Both forms shall use one centrally configured WhatsApp recipient: Martin, Dutch number `0651190382`, international number `+31651190382`, click-to-chat digits `31651190382` | US-105, US-106 |
+| FR-WA-001 | Both forms shall use one centrally configured WhatsApp recipient: Martin, Dutch number `06 5119 0382`, international number `+31651190382`, click-to-chat digits `31651190382` | US-105, US-106 |
 | FR-WA-002 | After successful form validation and an explicit visitor action, the form shall open `https://wa.me/31651190382?text=<URL-encoded message>` using WhatsApp click to chat, without a website backend, messaging API or API credentials | US-105, US-106 |
 | FR-WA-003 | The booking message shall be in Dutch, identify itself as a booking request for holiday home 227, and include name, phone, email, arrival and departure dates, adults, children, babies, the calculated total rental price and night count, and any comments. Dates and price shall match the form’s current selection; the optional final-cleaning choice and its inclusion in the total shall be explicit, while the refundable deposit remains excluded | US-105 |
 | FR-WA-004 | The contact message shall be in Dutch, identify itself as a contact inquiry for holiday home 227, and include name, email and the visitor’s message, plus phone only if entered. Phone is optional in the contact form; an empty phone field shall not block submission or create an empty message line | US-106 |

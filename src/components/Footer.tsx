@@ -1,3 +1,4 @@
+import PhoneLink from "./PhoneLink";
 import OptimizedImage from "./OptimizedImage";
 import { Link } from "react-router-dom";
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from "../config/site";
@@ -16,7 +17,7 @@ function Footer() {
             <p>1747 CA Tuitjenhorn</p>
             <p>Noord-Holland</p>
             <p>
-              Parkreceptie: <a href="tel:0031226391481">022-6391481</a>
+              Parkreceptie: <PhoneLink contact="park" />
             </p>
             <p>
               <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>

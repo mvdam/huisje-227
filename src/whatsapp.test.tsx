@@ -90,11 +90,11 @@ test("booking includes current form values, seasonal price and conditions withou
 
 test("calendar selection is used in the booking message, including default guest counts and optional comments", () => {
   renderBooking();
-  fireEvent.click(screen.getByRole("button", { name: /14 aug.*21 aug/ }));
+  fireEvent.click(screen.getByRole("button", { name: /21 aug.*28 aug/ }));
   fireEvent.click(screen.getByRole("button", { name: "Aanvragen via WhatsApp" }));
   const message = openedMessage();
-  expect(message).toContain("Aankomst: 2027-08-14");
-  expect(message).toContain("Vertrek: 2027-08-21");
+  expect(message).toContain("Aankomst: 2027-08-21");
+  expect(message).toContain("Vertrek: 2027-08-28");
   expect(message).toContain("1.500");
   expect(message).toContain("Volwassenen: 2");
   expect(message).toContain("Kinderen: 0");
